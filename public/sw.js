@@ -1,4 +1,4 @@
-// KidZ Zone service worker. Repeat visits open instantly: the page shell comes from the cache at once and is
+// KidZone service worker. Repeat visits open instantly: the page shell comes from the cache at once and is
 // refreshed in the background (stale-while-revalidate); built assets, pictures and map data are cache-first
 // (their names change when they change). If a new version's chunk is missing, the app reloads itself (main.tsx).
 const CACHE = 'kidzzone-v4';

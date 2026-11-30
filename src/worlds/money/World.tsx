@@ -18,7 +18,7 @@ import { record, useShared } from '../../shared/store';
 import { challengeAt } from './lib/challenges';
 import './money.css';
 
-/** Money Master inside KidZ Zone: the same table, bank and challenges; sound follows the shared setting and every
+/** Money Master inside KidZone: the same table, bank and challenges; sound follows the shared setting and every
  * finished challenge adds stars to the shared progress. */
 export default function MoneyWorld() {
   const money = useMoney();

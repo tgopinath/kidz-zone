@@ -1,4 +1,4 @@
-/* Motion kit: the animation styles from the portfolio home page and the KidZ Zone shell, in one reusable file.
+/* Motion kit: the animation styles from the portfolio home page and the KidZone shell, in one reusable file.
    Pair with motion-kit.js. Each effect is opt-in through a data-mk attribute (see README.md); nothing moves
    unless you ask for it. Everything stops with prefers-reduced-motion or when <html> has the class mk-still
    (use that for an in-app "Reduce motion" switch).
@@ -78,13 +78,13 @@
 [data-mk~=drift]:after{background:var(--mk-blob-b);right:-16vmax;top:-30vmax;animation:mk-drift 26s ease-in-out infinite alternate-reverse}
 @keyframes mk-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(8vmax,-4vmax) scale(1.15)}}
 
-/* ---------- 14. pop and float (from KidZ Zone): a springy entrance, a gentle bob ---------- */
+/* ---------- 14. pop and float (from KidZone): a springy entrance, a gentle bob ---------- */
 [data-mk~=pop]{animation:mk-pop .45s var(--mk-pop) both}
 [data-mk~=float]{animation:mk-float 4.5s ease-in-out infinite}
 @keyframes mk-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes mk-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5%)}}
 
-/* ---------- 15. scene lift (from KidZ Zone cards): pictures inside a hovered card rise and spread ---------- */
+/* ---------- 15. scene lift (from KidZone cards): pictures inside a hovered card rise and spread ---------- */
 /* card: class "mk-card"; pictures: data-mk="scene-main" / "scene-a" / "scene-b" */
 [data-mk~=scene-main],[data-mk~=scene-a],[data-mk~=scene-b]{transition:transform .5s var(--mk-ease)}
 .mk-card:hover [data-mk~=scene-main],.mk-card:focus-visible [data-mk~=scene-main]{transform:translateY(-6%) scale(1.04)}

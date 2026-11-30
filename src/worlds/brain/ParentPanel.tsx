@@ -7,7 +7,7 @@ function Inner() {
   return active ? <Stats /> : null
 }
 
-/** Brain Gym's own progress analytics (skill scores, charts), shown in the KidZ Zone grown-ups area. */
+/** Brain Gym's own progress analytics (skill scores, charts), shown in the KidZone grown-ups area. */
 export default function BrainParentPanel() {
   return (
     <AppProvider>

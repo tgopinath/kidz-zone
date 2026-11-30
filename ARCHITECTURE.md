@@ -1,6 +1,6 @@
-# KidZ Zone architecture
+# KidZone architecture
 
-KidZ Zone brings six children's apps into one Vite + React 19 + TypeScript app: Word Wonders, Word Garden,
+KidZone brings six children's apps into one Vite + React 19 + TypeScript app: Word Wonders, Word Garden,
 Puzzle Quest, Brain Gym, Map Explorer and Money Master. Each became a
 **world**: its code was copied in (the source folders were not changed), mounted under one router, and given
 the same type, palette, frame and settings. A thin shared layer owns the child profile, settings, progress

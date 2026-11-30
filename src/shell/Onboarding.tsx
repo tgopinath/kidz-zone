@@ -17,7 +17,7 @@ export function Onboarding() {
   const start = () => {
     if (!ready) return
     shared.setProfile({ name: name.trim().slice(0, 20), ageBand: age, avatar })
-    void say(`Welcome to KidZ Zone, ${name.trim()}!`)
+    void say(`Welcome to KidZone, ${name.trim()}!`)
   }
 
   return (

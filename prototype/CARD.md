@@ -1,8 +1,8 @@
-# KidZ Zone
+# KidZone
 
 **Pitch:** Six children's apps in one, with one profile, one set of stars and one grown-ups area.
 
-**Description:** KidZ Zone brings together Word Wonders, Word Garden, Puzzle Quest, Brain Gym, Map Explorer and Money Master as six worlds in three groups (Learn, Play, Explore). Each world keeps all its games and levels. A shared layer adds one child profile, a progress summary across worlds, Today's mix (four short activities picked for the child's age), one Settings screen and a grown-ups area with a 14-day chart and each world's own dashboard. One calm look (Kolam: Lato, ink on white, one accent per world). Material 3 on Android, Apple HIG on iPhone.
+**Description:** KidZone brings together Word Wonders, Word Garden, Puzzle Quest, Brain Gym, Map Explorer and Money Master as six worlds in three groups (Learn, Play, Explore). Each world keeps all its games and levels. A shared layer adds one child profile, a progress summary across worlds, Today's mix (four short activities picked for the child's age), one Settings screen and a grown-ups area with a 14-day chart and each world's own dashboard. One calm look (Kolam: Lato, ink on white, one accent per world). Material 3 on Android, Apple HIG on iPhone.
 
 **Tags:** Kids, Learning, Games, React, TypeScript, Android, iOS app
 

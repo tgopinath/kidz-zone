@@ -1,4 +1,4 @@
-// Map Explorer was a Next.js app. Inside KidZ Zone it lives under /maps, so its absolute links ("/world", "/games/…")
+// Map Explorer was a Next.js app. Inside KidZone it lives under /maps, so its absolute links ("/world", "/games/…")
 // get that prefix here; hash links (#world) and outside links pass through.
 import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from 'react'
 import { Link as RouterLink } from 'react-router-dom'

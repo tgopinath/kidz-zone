@@ -1,6 +1,6 @@
 /**
  * First-run import from the six original apps. Every world keeps its original localStorage key, so its own
- * screens pick that data up automatically when KidZ Zone runs on the same origin as the old app. This module
+ * screens pick that data up automatically when KidZone runs on the same origin as the old app. This module
  * only builds the shared summary (stars, XP, plays, level) and a profile name from those keys.
  * The original apps lived on their own Vercel domains, so on kidz-zone's domain this normally finds nothing.
  */

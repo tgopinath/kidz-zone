@@ -56,7 +56,7 @@ export const nativeMode = () => mode
 export function initNative() {
   const ios = window.KolamIOS
     ? window.KolamIOS.init({
-        appName: 'KidZ Zone',
+        appName: 'KidZone',
         uaTokens: ['KidzZone-iOS', 'KidZZone-iOS'],
         tint: { light: '#2E3A8C', dark: '#9AA6F0' },
         tabs: TABS.map((t) => ({ id: t.id, label: t.label, icon: t.ios, href: t.href })),
@@ -71,7 +71,7 @@ export function initNative() {
     mode = 'android'
     m3 = window.KolamM3.init({
       primary: '#2E3A8C',
-      title: 'KidZ Zone',
+      title: 'KidZone',
       home: '#/',
       destinations: TABS.map((t) => ({ id: t.id, label: t.label, icon: t.m3, href: t.href })),
       actions: [{ icon: 'settings', label: 'Settings', onClick: () => (window.location.hash = '#/settings') }],

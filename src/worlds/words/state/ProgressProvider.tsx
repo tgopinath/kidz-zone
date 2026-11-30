@@ -42,7 +42,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   stateRef.current = state
 
   useEffect(() => { localProgressRepo.save(state) }, [state])
-  // KidZ Zone: one child profile and one Settings screen for every world.
+  // KidZone: one child profile and one Settings screen for every world.
   const sh = useShared()
   useEffect(() => { setSfxEnabled(sh.settings.sound) }, [sh.settings.sound])
   useEffect(() => {

@@ -15,7 +15,7 @@ import type { AgeGroup } from './types'
 
 export const BRAIN_AGE: Record<AgeBand, AgeGroup> = { '4-6': 'kids57', '7-9': 'kids810', '10-12': 'kids1112' }
 
-/** Brain Gym keeps its own profiles; KidZ Zone keeps exactly one, mirrored from the shared child profile. */
+/** Brain Gym keeps its own profiles; KidZone keeps exactly one, mirrored from the shared child profile. */
 export function useBrainProfileSync() {
   const { profile } = useShared()
   const { active, profiles, createProfile, updateProfile, switchProfile } = useApp()

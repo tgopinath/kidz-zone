@@ -5,7 +5,7 @@ import { sfx } from '../services/sfx'
 
 type Tone = 'sun' | 'sky' | 'leaf' | 'berry' | 'grape' | 'white'
 const TONES: Record<Tone, string> = {
-  // KidZ Zone: flat buttons; the world's accent leads, the rest are quiet
+  // KidZone: flat buttons; the world's accent leads, the rest are quiet
   sun: 'bg-primary text-white hover:bg-primary-dark',
   sky: 'bg-[#1F6FB2] text-white hover:brightness-110',
   leaf: 'bg-[#1D7F52] text-white hover:brightness-110',
@@ -14,7 +14,7 @@ const TONES: Record<Tone, string> = {
   white: 'bg-white text-ink ring-1 ring-line hover:ring-ink/30',
 }
 
-/** Tactile button (press scale), flat in KidZ Zone. */
+/** Tactile button (press scale), flat in KidZone. */
 export function Button({ tone = 'sun', size = 'md', className = '', children, onClick, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: Tone; size?: 'sm' | 'md' | 'lg' }) {
   const sz = size === 'lg' ? 'text-3xl px-9 py-4 min-h-24' : size === 'sm' ? 'text-lg px-5 py-2 min-h-16' : 'text-2xl px-7 py-3 min-h-20'
   return (

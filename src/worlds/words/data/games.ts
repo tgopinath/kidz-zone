@@ -9,7 +9,7 @@ export interface GameInfo {
   path?: string
 }
 
-/** The five core learning modes and ten mini-games. `ready` = playable in this build; in KidZ Zone some open the
+/** The five core learning modes and ten mini-games. `ready` = playable in this build; in KidZone some open the
  * matching game in another world (Word Garden, Brain Gym). */
 export const GAMES: GameInfo[] = [
   { id: 'explore', name: 'Explore and Learn', emoji: '🔍', bg: '#DDF1FD', kind: 'mode', description: 'Tap objects, hear words, watch them move.', ready: true, path: '/words/explore' },

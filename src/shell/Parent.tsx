@@ -198,7 +198,7 @@ function Account() {
 function About() {
   return (
     <Card className="mb-6 space-y-4 p-5 sm:p-6">
-      <h2 className="text-2xl font-black">About KidZ Zone</h2>
+      <h2 className="text-2xl font-black">About KidZone</h2>
       <p className="text-ink-soft">Six learning worlds in one app for children aged 4 to 12. Progress stays on this device.</p>
       <h3 className="text-lg font-black">Pictures and data</h3>
       <ul className="list-disc space-y-2 pl-5 text-ink-soft">

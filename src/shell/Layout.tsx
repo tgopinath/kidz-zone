@@ -29,7 +29,7 @@ export function screenFor(path: string): { title: string; back: { href: string; 
   if (seg === 'progress') return { title: 'Progress', back: null }
   if (seg === 'settings') return { title: 'Settings', back: { href: '/progress', label: 'Progress' } }
   if (seg === 'parent') return { title: 'Grown-ups', back: { href: '/progress', label: 'Progress' } }
-  return { title: 'KidZ Zone', back: null }
+  return { title: 'KidZone', back: null }
 }
 
 export function worldOfPath(path: string): WorldId | null {
@@ -39,14 +39,15 @@ export function worldOfPath(path: string): WorldId | null {
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="KidZ Zone home">
+    <Link to="/" className="flex items-center gap-2.5" aria-label="KidZone home">
       <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden>
         <rect width="32" height="32" rx="9" fill="#2E3A8C" />
         <path d="M9 9v14M9 16l7-7M11.5 14.5 16 23" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
         <path d="M19.5 10h4.5l-4.5 12h4.5" stroke="#F2C230" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </svg>
-      <span className="text-xl leading-none font-black tracking-tight">
-        KidZ <span className="text-brand">Zone</span>
+      {/* one shared capital Z: "Kid" in ink, "Zone" in the brand colour */}
+      <span className="text-xl leading-none font-black tracking-tight whitespace-nowrap">
+        Kid<span className="text-brand">Zone</span>
       </span>
     </Link>
   )
@@ -93,7 +94,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const sc = screenFor(pathname)
-    document.title = sc.title === 'KidZ Zone' ? 'KidZ Zone' : `${sc.title} · KidZ Zone`
+    document.title = sc.title === 'KidZone' ? 'KidZone' : `${sc.title} · KidZone`
     syncNative({ path: pathname, ...sc })
     hush()
     window.scrollTo({ top: 0 })

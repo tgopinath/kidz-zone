@@ -1,5 +1,5 @@
 /**
- * KidZ Zone shared layer: one child profile, one settings object and one progress summary for all six worlds.
+ * KidZone shared layer: one child profile, one settings object and one progress summary for all six worlds.
  * Each world keeps its own detailed store (under its original localStorage key, so data from the original app is
  * picked up when it lives on the same origin) and reports finished activities here through `record()`.
  * Plain TypeScript + a tiny listener set, read in React through `useShared()` (useSyncExternalStore).

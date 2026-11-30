@@ -1,4 +1,4 @@
-# KidZ Zone
+# KidZone
 
 One app for children aged 4 to 12, with six worlds and one profile, one set of stars and one grown-ups area.
 

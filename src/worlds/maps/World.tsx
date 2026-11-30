@@ -120,7 +120,7 @@ export default function MapsWorld() {
       stopSpeaking()
     }
   }, [])
-  // KidZ Zone's Sound switch also silences Map Explorer's read-aloud.
+  // KidZone's Sound switch also silences Map Explorer's read-aloud.
   useEffect(() => { if (!sh.settings.sound) stopSpeaking() }, [sh.settings.sound])
 
   const india = INDIA_TABS.some((t) => pathname === t.href || (pathname.startsWith(t.href + '/') && t.href !== '/maps/explore'))

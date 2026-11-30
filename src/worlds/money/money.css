@@ -1,4 +1,4 @@
-/* Money Master's own rules (drag cursor, the play table, hover remove buttons), plus the KidZ Zone look. */
+/* Money Master's own rules (drag cursor, the play table, hover remove buttons), plus the KidZone look. */
 body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none; }
 .w-money .table-mat { background-color: #fffdf9; background-image: radial-gradient(rgba(168, 74, 11, 0.12) 1.4px, transparent 1.6px); background-size: 22px 22px; }
 @media (hover: hover) {

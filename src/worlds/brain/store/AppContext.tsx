@@ -72,7 +72,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [profiles, setProfiles] = useState<ProfileData[]>(() => storage.loadProfiles())
   const [activeId, setActiveId] = useState<string | null>(() => storage.loadActiveId())
   const [ownSettings, setSettings] = useState<Settings>(() => ({ ...DEFAULT_SETTINGS, ...(storage.loadSettings() ?? {}) }))
-  // KidZ Zone: sound and reduced motion come from the shared Settings screen.
+  // KidZone: sound and reduced motion come from the shared Settings screen.
   const sh = useShared().settings
   const settings = useMemo<Settings>(() => ({ ...ownSettings, sound: sh.sound, reducedMotion: sh.reducedMotion }), [ownSettings, sh.sound, sh.reducedMotion])
 

@@ -10,7 +10,7 @@ import { useProgress } from "@/lib/progress";
 type Tone = "primary" | "secondary" | "success" | "accent" | "ghost" | "white";
 
 const TONES: Record<Tone, string> = {
-  // KidZ Zone: flat buttons in the world's accent
+  // KidZone: flat buttons in the world's accent
   primary: "bg-primary text-white hover:bg-primary-dark",
   secondary: "bg-secondary text-ink hover:brightness-105",
   success: "bg-success text-white hover:brightness-110",

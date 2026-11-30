@@ -11,7 +11,7 @@ export type Route =
   | { name: 'profile' }
   | { name: 'settings' }
 
-/** Brain Gym lives under #/brain in KidZ Zone. */
+/** Brain Gym lives under #/brain in KidZone. */
 export function parse(hash: string): Route {
   const [path, query = ''] = hash.replace(/^#\/?/, '').replace(/^brain\/?/, '').split('?')
   const parts = path.split('/').filter(Boolean)

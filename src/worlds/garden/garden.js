@@ -1,6 +1,6 @@
 // Word Garden: card-based English practice for young children.
-// KidZ Zone: the original vanilla game, wrapped in mountGarden() so it renders inside the Word Garden world.
-// Name, sound and voice speed come from KidZ Zone's shared profile and Settings (opts); stars stay in Word Garden's
+// KidZone: the original vanilla game, wrapped in mountGarden() so it renders inside the Word Garden world.
+// Name, sound and voice speed come from KidZone's shared profile and Settings (opts); stars stay in Word Garden's
 // own save (word-garden-v2) and every finished level is reported through opts.onFinish.
 // The word bank, levels, unlocking and star rules are the original game's; this file adds the
 // Kolam UI, line icons, accessibility, native text-to-speech in the Android app and a few bug fixes.
@@ -168,7 +168,7 @@ function settings(focusSel){
     <section class="setsec"><h2 id="h-av">Pick your buddy</h2>${radios("av","Pick your buddy",BUDDIES.map(([e,n])=>[e,art(e),n]),buddy())}</section>
     <section class="setsec"><h2>Favourite colour</h2>${radios("col","Favourite colour",COLORS.map(([k,n,h])=>[k,`<span class="swatch" style="background:${h}"></span>${n}`]),(ROOT.closest(".w-garden")||ROOT).dataset.color)}</section>
     <section class="setsec"><h2>Cheer style</h2>${radios("ch","Cheer style",CHEER_NAMES.map(([k,n])=>[k,n]),CHEER_SETS[P.cheer]?P.cheer:"cheerful")}<p class="preview" id="pv">Your buddy says: <q>${esc(cheerText(0))}</q></p></section>
-    <p class="credit">Name, sound and reading voice are in KidZ Zone’s Settings, shared by every world.</p>
+    <p class="credit">Name, sound and reading voice are in KidZone’s Settings, shared by every world.</p>
   </div>`;
   $("#quit").onclick=()=>home("#set");
   const pick={av:v=>{P.avatar=v},col:v=>{P.color=v;applyColor()},ch:v=>{P.cheer=v},rt:v=>{P.rate=+v;say(`Hello ${kidName()}`.trim())}};

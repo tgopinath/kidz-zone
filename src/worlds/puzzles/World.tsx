@@ -17,7 +17,7 @@ import './kz-overrides.css'
 export const PQ_AGE: Record<AgeBand, AgeGroup> = { '4-6': 'junior', '7-9': 'thinker', '10-12': 'master' }
 const TICK = 15 // seconds of play time recorded per tick
 
-/** Puzzle Quest had a parent account and several children; KidZ Zone keeps one child, mirrored from the shared profile. */
+/** Puzzle Quest had a parent account and several children; KidZone keeps one child, mirrored from the shared profile. */
 export function usePuzzleChild() {
   const { profile } = useShared()
   const db = useDB()

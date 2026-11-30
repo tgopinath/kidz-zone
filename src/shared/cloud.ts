@@ -172,7 +172,7 @@ export function startCloud(): Promise<void> {
             if (changed) location.reload() // worlds read their saves when they open: reload to show the merged progress
           } catch (err) {
             set({ status: 'signed-in', error: 'Signed in, but saving to your account did not work. Check the internet connection.' })
-            console.warn('KidZ Zone cloud: could not sync', err)
+            console.warn('KidZone cloud: could not sync', err)
           }
         }
         if (first) {
