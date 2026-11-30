@@ -39,7 +39,7 @@ export function tabOf(path: string): TabId {
   if (['learn', 'words', 'garden'].includes(seg)) return 'learn'
   if (['play', 'puzzles', 'brain'].includes(seg)) return 'play'
   if (['explore', 'maps', 'money'].includes(seg)) return 'explore'
-  if (['progress', 'parent', 'settings'].includes(seg)) return 'progress'
+  if (['progress', 'parent', 'settings', 'players'].includes(seg)) return 'progress'
   return 'home'
 }
 

@@ -28,6 +28,7 @@ export function screenFor(path: string): { title: string; back: { href: string; 
   if (group) return { title: group.name, back: null }
   if (seg === 'progress') return { title: 'Progress', back: null }
   if (seg === 'settings') return { title: 'Settings', back: { href: '/progress', label: 'Progress' } }
+  if (seg === 'players') return { title: 'Players', back: { href: '/progress', label: 'Progress' } }
   if (seg === 'parent') return { title: 'Grown-ups', back: { href: '/progress', label: 'Progress' } }
   return { title: 'KidZone', back: null }
 }

@@ -1,4 +1,4 @@
-import { ArrowRight, Flame, Lock, Settings as SettingsIcon, Star } from 'lucide-react'
+import { ArrowRight, Flame, Lock, Settings as SettingsIcon, Star, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { playerLevel, streak, totals, useShared } from '../shared/store'
 import { WORLDS } from '../shared/worlds'
@@ -19,7 +19,8 @@ export function ProgressScreen() {
           <Eyebrow>My progress</Eyebrow>
           <h1 className="text-3xl font-black sm:text-4xl">{s.profile!.name}</h1>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Link to="/players" className="inline-flex min-h-16 items-center gap-2 rounded-xl border border-line bg-white px-4 font-bold hover:border-ink/30"><Users size={18} aria-hidden /> Switch player</Link>
           <Link to="/settings" className="inline-flex min-h-16 items-center gap-2 rounded-xl border border-line bg-white px-4 font-bold hover:border-ink/30"><SettingsIcon size={18} aria-hidden /> Settings</Link>
           <Link to="/parent" className="inline-flex min-h-16 items-center gap-2 rounded-xl border border-line bg-white px-4 font-bold hover:border-ink/30"><Lock size={18} aria-hidden /> Grown-ups</Link>
         </div>

@@ -1,7 +1,9 @@
 import { RotateCcw } from 'lucide-react'
 import { Gate, isUnlocked } from './Gate'
 import { lazy, Suspense, useEffect, useMemo, useState, type ComponentType } from 'react'
-import { deleteCloudCopy, signIn, signOut, startCloud, syncNow, useCloud } from '../shared/cloud'
+import { changePassword, deleteAccount, MIN_PASSWORD, signOut, startCloud, syncNow, useCloud } from '../shared/cloud'
+import { useFamily } from '../shared/family'
+import { AccountForms, Messages } from './AccountForms'
 import { KzButton } from '../play/ui'
 import { NavLink, Route, Routes } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
@@ -137,6 +139,7 @@ function Reset() {
 
 function Account() {
   const c = useCloud()
+  const fam = useFamily()
   useEffect(() => {
     void startCloud()
   }, [])
@@ -144,54 +147,115 @@ function Account() {
   const when = c.lastSynced ? new Date(c.lastSynced).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : 'Not yet'
   return (
     <div className="mb-6 grid gap-[var(--kz-gap)] lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-      <Card className="space-y-4 p-5 sm:p-6">
-        <h2 className="text-2xl font-black">Save progress on all devices</h2>
+      <div className="flex flex-col gap-[var(--kz-gap)]">
         {c.user ? (
           <>
-            <div className="flex items-center gap-4">
-              {c.user.photo ? (
-                <img src={c.user.photo} alt="" referrerPolicy="no-referrer" className="size-16 rounded-full object-cover" />
-              ) : (
-                <span className="grid size-16 place-items-center rounded-full bg-brand-soft text-2xl font-black text-brand" aria-hidden>{(c.user.name || c.user.email || '?')[0].toUpperCase()}</span>
-              )}
-              <div className="min-w-0">
-                <p className="truncate text-lg font-black">{c.user.name || 'Signed in'}</p>
-                <p className="truncate text-ink-soft">{c.user.email}</p>
+            <Card className="space-y-4 p-5 sm:p-6">
+              <h2 className="text-2xl font-black">Family account</h2>
+              <div className="flex items-center gap-4">
+                {c.user.photo ? (
+                  <img src={c.user.photo} alt="" referrerPolicy="no-referrer" className="size-16 rounded-full object-cover" />
+                ) : (
+                  <span className="grid size-16 place-items-center rounded-full bg-brand-soft text-2xl font-black text-brand" aria-hidden>{(c.user.name || c.user.email || '?')[0].toUpperCase()}</span>
+                )}
+                <div className="min-w-0">
+                  <p className="truncate text-lg font-black">{c.user.name || c.user.email}</p>
+                  <p className="truncate text-ink-soft">{c.user.provider === 'google.com' ? 'Signed in with Google' : c.user.email}</p>
+                </div>
               </div>
-            </div>
-            <p className="text-ink-soft" role="status">{c.status === 'syncing' ? 'Saving to your account…' : `Last saved to your account: ${when}`}</p>
-            <div className="flex flex-wrap gap-3">
-              <KzButton tone="primary" size="md" onClick={() => void syncNow()} disabled={busy}>Save now</KzButton>
-              <KzButton tone="secondary" size="md" onClick={() => void signOut()}>Sign out</KzButton>
-            </div>
-            <p className="text-sm text-ink-soft">Signing out keeps all progress on this device.</p>
-            <button type="button" className="text-left font-bold text-danger underline-offset-4 hover:underline" onClick={() => { if (confirm('Remove the copy saved in your account? Progress on this device stays.')) void deleteCloudCopy() }}>
-              Remove the copy in my account
-            </button>
+              <p className="text-ink-soft">{fam.children.length === 1 ? '1 child' : `${fam.children.length} children`}: {fam.children.map((x) => x.name).join(', ')}</p>
+              <p className="text-ink-soft" role="status">{c.status === 'syncing' ? 'Saving to your account…' : `Last saved to your account: ${when}`}</p>
+              <div className="flex flex-wrap gap-3">
+                <KzButton tone="primary" size="md" onClick={() => void syncNow()} disabled={busy}>Save now</KzButton>
+                <KzButton tone="secondary" size="md" onClick={() => void signOut()}>Sign out</KzButton>
+              </div>
+              <p className="text-sm text-ink-soft">Signing out keeps all progress on this device.</p>
+              <Messages />
+            </Card>
+            {c.user.provider !== 'google.com' && <ChangePassword />}
+            <DeleteAccount google={c.user.provider === 'google.com'} />
           </>
-        ) : c.status === 'unavailable' ? (
-          <p className="text-ink-soft" role="status">{c.unavailable}</p>
         ) : (
-          <>
-            <p className="text-ink-soft">Sign in with Google to save progress on all devices. Children never need to sign in, and the app works fully without it.</p>
-            <button type="button" onClick={() => void signIn()} disabled={busy} className="inline-flex min-h-16 items-center gap-3 rounded-2xl border-2 border-line bg-white px-6 text-lg font-black hover:border-ink/30 disabled:opacity-60">
-              <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-              {c.status === 'signing-in' ? 'Signing in…' : c.status === 'loading' ? 'Getting ready…' : 'Sign in with Google'}
-            </button>
-          </>
+          <AccountForms initial="signin" />
         )}
-        {c.error && <p className="rounded-2xl bg-[#fff4e5] p-3 font-bold text-[#8a5a00]" role="alert">{c.error}</p>}
-      </Card>
-      <Card className="space-y-3 p-5 sm:p-6">
+      </div>
+      <Card className="space-y-3 self-start p-5 sm:p-6">
         <h2 className="text-xl font-black">Privacy</h2>
         <ul className="list-disc space-y-2 pl-5 text-ink-soft">
-          <li>Sign-in is for grown-ups only, and it is optional.</li>
-          <li>Only progress is saved: the child’s first name and age band, stars, levels and settings. No photos, no recordings, no location.</li>
-          <li>No ads and no tracking. Your Google name and picture are shown only here.</li>
-          <li>Saved in Google Firebase under your account; only you can read it. Remove it here at any time.</li>
+          <li>The family account is for grown-ups only, and it is optional. Children never type an email.</li>
+          <li>Only names, ages and progress are saved: each child’s first name and age band, stars, levels and settings. No photos, no recordings, no location.</li>
+          <li>No ads and no tracking. Your email (or Google name and picture) is shown only here.</li>
+          <li>Saved in Google Firebase under your account; only you can read it. Delete it here at any time.</li>
         </ul>
       </Card>
     </div>
+  )
+}
+
+function ChangePassword() {
+  const [cur, setCur] = useState('')
+  const [next, setNext] = useState('')
+  return (
+    <Card className="p-5 sm:p-6">
+      <h2 className="text-xl font-black">Change password</h2>
+      <form
+        className="mt-4 flex flex-col gap-4"
+        onSubmit={async (e) => {
+          e.preventDefault()
+          if (await changePassword(cur, next)) {
+            setCur('')
+            setNext('')
+          }
+        }}
+      >
+        <div>
+          <label htmlFor="pw-cur" className="block font-bold">Current password</label>
+          <input id="pw-cur" type="password" required autoComplete="current-password" className="k-input mt-2 w-full" value={cur} onChange={(e) => setCur(e.target.value)} />
+        </div>
+        <div>
+          <label htmlFor="pw-new" className="block font-bold">New password</label>
+          <input id="pw-new" type="password" required minLength={MIN_PASSWORD} autoComplete="new-password" className="k-input mt-2 w-full" value={next} onChange={(e) => setNext(e.target.value)} aria-describedby="pw-new-hint" />
+          <p id="pw-new-hint" className="mt-2 text-sm text-ink-soft">At least {MIN_PASSWORD} characters.</p>
+        </div>
+        <KzButton type="submit" tone="secondary" size="md" className="self-start">Change password</KzButton>
+      </form>
+    </Card>
+  )
+}
+
+function DeleteAccount({ google }: { google: boolean }) {
+  const [open, setOpen] = useState(false)
+  const [pw, setPw] = useState('')
+  return (
+    <Card className="p-5 sm:p-6">
+      <h2 className="text-xl font-black">Delete the account</h2>
+      <p className="mt-1 text-ink-soft">Deletes the sign-in and every child’s progress saved in it. Progress on this device stays.</p>
+      {!open ? (
+        <button type="button" className="mt-3 inline-flex min-h-16 items-center font-bold text-danger underline-offset-4 hover:underline" onClick={() => setOpen(true)}>
+          Delete my account…
+        </button>
+      ) : (
+        <form
+          className="mt-4 flex flex-col gap-4 rounded-2xl border-2 border-danger/40 p-4"
+          onSubmit={(e) => {
+            e.preventDefault()
+            void deleteAccount(pw)
+          }}
+        >
+          <p className="font-bold">This cannot be undone.{google ? ' Google will ask you to confirm it is you.' : ' Type your password to confirm.'}</p>
+          {!google && (
+            <div>
+              <label htmlFor="del-pw" className="block font-bold">Password</label>
+              <input id="del-pw" type="password" required autoComplete="current-password" className="k-input mt-2 w-full" value={pw} onChange={(e) => setPw(e.target.value)} />
+            </div>
+          )}
+          <div className="flex flex-wrap gap-3">
+            <button type="submit" className="inline-flex min-h-16 items-center rounded-xl bg-danger px-6 font-black text-white hover:brightness-110">Delete account</button>
+            <KzButton tone="secondary" size="md" onClick={() => setOpen(false)}>Cancel</KzButton>
+          </div>
+        </form>
+      )}
+    </Card>
   )
 }
 
@@ -199,7 +263,7 @@ function About() {
   return (
     <Card className="mb-6 space-y-4 p-5 sm:p-6">
       <h2 className="text-2xl font-black">About KidZone</h2>
-      <p className="text-ink-soft">Six learning worlds in one app for children aged 4 to 12. Progress stays on this device.</p>
+      <p className="text-ink-soft">Six learning worlds in one app for children aged 4 to 12. Progress stays on this device unless a grown-up signs in to a family account.</p>
       <h3 className="text-lg font-black">Pictures and data</h3>
       <ul className="list-disc space-y-2 pl-5 text-ink-soft">
         <li>3D pictures: Fluent Emoji © Microsoft, MIT licence (github.com/microsoft/fluentui-emoji).</li>

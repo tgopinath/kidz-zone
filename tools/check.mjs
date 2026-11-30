@@ -8,7 +8,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const BASE = process.argv[2] || 'http://localhost:5440';
 const OUT = path.resolve(process.argv[3] || path.join(ROOT, '.check'));
 fs.mkdirSync(OUT, { recursive: true });
-const ROUTES = (process.env.ROUTES || '/,/learn,/play,/explore,/progress,/settings,/words,/garden,/money,/puzzles,/brain,/maps,/pets,/shop').split(',');
+const ROUTES = (process.env.ROUTES || '/,/learn,/play,/explore,/progress,/players,/settings,/parent,/words,/garden,/money,/puzzles,/brain,/maps,/pets,/shop').split(',');
 const MODES = (process.env.MODES || 'web,android,ios').split(',');
 const SIZES = (process.env.SIZES || '390x844').split(',').map((s) => s.split('x').map(Number));
 const profile = { name: 'Asha', ageBand: '7-9', avatar: 'teal', createdAt: Date.now() };

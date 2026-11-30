@@ -11,6 +11,7 @@ import { Home } from './shell/Home'
 import { Onboarding } from './shell/Onboarding'
 import { ProgressScreen } from './shell/Progress'
 import { SettingsScreen } from './shell/Settings'
+import { PlayersScreen } from './shell/Players'
 import { Loading } from './shell/ui'
 
 // Every world is its own chunk, so Home loads fast and each world's code loads only when it opens.
@@ -60,6 +61,7 @@ function Screens() {
             <Route path="/explore" element={<Hub group="explore" />} />
             <Route path="/progress" element={<ProgressScreen />} />
             <Route path="/settings" element={<SettingsScreen />} />
+            <Route path="/players" element={<PlayersScreen />} />
             <Route path="/parent/*" element={<ParentArea />} />
             <Route path="/words/*" element={<WordsWorld />} />
             <Route path="/garden" element={<GardenWorld />} />

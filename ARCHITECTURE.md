@@ -116,23 +116,33 @@ flowchart LR
   `src/play/testMode.ts`) and checks scrolling, 64 px targets, covered controls, automatic rounds, the end screen
   and console errors.
 
-## Optional sign-in for grown-ups (`src/shared/cloud.ts`)
+## Players and the optional family account (`src/shared/family.ts`, `src/shared/cloud.ts`)
 
 ```mermaid
 flowchart LR
-  PA[Grown-ups area → Account<br/>behind the sum gate] -->|Sign in with Google, pop-up| FB[Firebase Auth<br/>project gopinath-apps]
-  FB --> FS[(Firestore users/uid/apps/kidzzone<br/>data: progress keys only)]
-  LS[(This device's saves)] <-->|cloudMerge.ts: keep the higher progress| FS
+  ST[Start screen] -->|Play on this device, default| P[(This device's players<br/>kidzzone:family)]
+  ST -->|Create a family account / Sign in<br/>after the sum gate| FB[Firebase Auth, gopinath-apps<br/>email + password, Google on the web]
+  PA[Grown-ups → Account] --> FB
+  FB --> FS[(Firestore users/uid/apps/kidzzone<br/>children: id → profile + progress keys)]
+  P <-->|planFamilySync + cloudMerge: match by id or name,<br/>keep the higher progress| FS
 ```
 
-- Never a wall: children play without it; only the grown-ups area offers it. Same schema and project as Kolam Auth.
-- On sign-in the cloud copy and this device are merged (per world the side with more XP wins, logs joined) and saved both ways; later changes save after 1.5 s. Sign-out keeps everything on the device.
-- Synced keys: `kidzzone:v1` and each world's save (Word Wonders, Word Garden, Money Master, Puzzle Quest, Brain Gym,
-  Map Explorer).
-- Web uses a pop-up. An address that is not in Firebase → Authentication → Authorized domains gets
-  "Sign-in isn't set up for this address yet". The Android app uses the native `@capacitor-firebase/authentication`
-  plugin when its shell has it (not yet: it needs the Android app registered in Firebase); the iPhone app hides the
-  button for now. Both say to sign in on the website instead.
+- Several children per device: only the playing child's saves are live in localStorage; the others wait in a stash
+  under `kidzzone:family`. Switching (Progress → Switch player, `/players`) stashes, loads and reloads.
+- "Play on this device" stays the default: no account, no email. A family account is for grown-ups (parents and
+  teachers): create, sign in, forgot password (Firebase reset email). After signing up the grown-up adds one or more
+  children (first name or nickname, age band, badge colour). Children never type an email.
+- Only names, ages and progress are saved. On sign-in each child on this device is matched to the account's child
+  with the same id or name and merged (per world the side with more XP wins, logs joined); later changes save after
+  1.5 s. Accounts from before family accounts (one child in `data`) are read as one child. Sign-out keeps everything.
+- Grown-ups → Account: save now, sign out, change password (email accounts), delete the account (deletes the
+  Firestore document, then the sign-in; this device keeps its progress). Firebase asks for the password again first.
+- Google blocks sign-in inside app web views, so the phone apps offer email and password only (Firebase's
+  JavaScript auth works there over HTTPS); Google comes back when the shells get native sign-in.
+- Errors are plain words: an address not in Firebase → Authentication → Authorized domains gets "Sign-in isn't set
+  up for this address yet"; email in use, weak password, wrong password and offline each have their own message.
+  Playing never waits for the account.
+- `firestore.rules` (kolam-design-system/auth): each user reads and writes only `users/{uid}/**`.
 
 ## Build and deploy
 

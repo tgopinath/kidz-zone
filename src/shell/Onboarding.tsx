@@ -1,24 +1,65 @@
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Users } from 'lucide-react'
 import { useState } from 'react'
+import { signOut, useCloud } from '../shared/cloud'
+import { addChildLater, registerPlayingChild, switchChild, useFamily } from '../shared/family'
 import { legacyName } from '../shared/import'
 import { say } from '../shared/speech'
-import { shared, type AgeBand } from '../shared/store'
-import { AGE_BANDS, AVATAR_COLOURS, WORLDS } from '../shared/worlds'
+import { shared } from '../shared/store'
+import { AGE_BANDS, WORLDS } from '../shared/worlds'
+import { AccountForms, LinkButton, type AccountMode } from './AccountForms'
+import { Gate } from './Gate'
 import { Logo } from './Layout'
+import { ProfileForm } from './ProfileForm'
 import { Avatar, WorldIcon } from './ui'
 
-/** One profile for every world: name, age band and an initials avatar colour. */
-export function Onboarding() {
-  const [name, setName] = useState(() => legacyName())
-  const [age, setAge] = useState<AgeBand>('7-9')
-  const [avatar, setAvatar] = useState(AVATAR_COLOURS[0].id)
-  const ready = name.trim().length > 0
+type Step = { at: 'start' } | { at: 'gate'; then: AccountMode } | { at: 'account'; mode: AccountMode }
 
-  const start = () => {
-    if (!ready) return
-    shared.setProfile({ name: name.trim().slice(0, 20), ageBand: age, avatar })
-    void say(`Welcome to KidZone, ${name.trim()}!`)
+/**
+ * The start screen. "Play on this device" (no account, no email) is the default and easiest path. A grown-up can
+ * instead create or sign in to a family account (after a grown-up check), then add one or more children.
+ */
+export function Onboarding() {
+  const cloud = useCloud()
+  const fam = useFamily()
+  const [step, setStep] = useState<Step>({ at: 'start' })
+  const signedIn = !!cloud.user
+  const waiting = fam.children.length > 0 && !fam.active // children known (from the account), nobody chosen yet
+
+  const playHere = (p: { name: string; ageBand: (typeof AGE_BANDS)[number]['id']; avatar: string }) => {
+    shared.setProfile(p)
+    registerPlayingChild(p)
+    void say(`Welcome to KidZone, ${p.name}!`)
   }
+
+  let right
+  if (signedIn || waiting) right = <Family />
+  else if (step.at === 'gate')
+    right = (
+      <div>
+        <Gate title="For grown-ups" lead="For parents and teachers. We save only names, ages and progress." onPass={() => setStep({ at: 'account', mode: step.then })} />
+        <div className="mt-2 text-center"><LinkButton onClick={() => setStep({ at: 'start' })}>Back</LinkButton></div>
+      </div>
+    )
+  else if (step.at === 'account') right = <AccountForms initial={step.mode} onBack={() => setStep({ at: 'start' })} />
+  else
+    right = (
+      <div className="flex flex-col gap-4">
+        <ProfileForm title="Who is playing?" lead="Play on this device. No account, no email." initialName={legacyName()} onSubmit={playHere} />
+        <section aria-labelledby="fam-h" className="kz-card rounded-2xl border border-line bg-white p-5 sm:p-7">
+          <div className="flex items-start gap-3">
+            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"><Users size={22} aria-hidden /></span>
+            <div className="min-w-0">
+              <h2 id="fam-h" className="text-xl font-black">Several children or devices?</h2>
+              <p className="mt-1 text-ink-soft">A grown-up can make a family account to keep each child’s progress on every device.</p>
+            </div>
+          </div>
+          <button type="button" onClick={() => setStep({ at: 'gate', then: 'create' })} className="mt-4 inline-flex min-h-16 w-full items-center justify-center gap-2 rounded-xl border-2 border-brand px-6 text-lg font-black text-brand hover:bg-brand-soft">
+            Create a family account <ArrowRight size={20} aria-hidden />
+          </button>
+          <div className="mt-1 text-center"><LinkButton onClick={() => setStep({ at: 'gate', then: 'signin' })}>Already have an account? Sign in</LinkButton></div>
+        </section>
+      </div>
+    )
 
   return (
     <main id="main" className="min-h-dvh bg-white">
@@ -30,7 +71,7 @@ export function Onboarding() {
           <p className="mt-4 max-w-xl text-lg text-ink-soft">
             Words, first reading, puzzles, brain games, maps of India and the world, and real rupee money. One profile, one set of stars.
           </p>
-          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {WORLDS.map((w) => (
               <li key={w.id} className="flex items-center gap-2.5 rounded-xl border border-line px-3 py-2.5">
                 <WorldIcon world={w.id} size={16} tile />
@@ -39,83 +80,56 @@ export function Onboarding() {
             ))}
           </ul>
         </section>
-
-        <form
-          className="kz-card self-start rounded-2xl border border-line bg-white p-5 shadow-card sm:p-7"
-          onSubmit={(e) => {
-            e.preventDefault()
-            start()
-          }}
-        >
-          <h2 className="text-2xl font-black">Who is playing?</h2>
-          <p className="mt-1 text-ink-soft">Stays on this device. No account, no email.</p>
-
-          <label htmlFor="kz-name" className="mt-6 block font-bold">
-            First name or nickname
-          </label>
-          <input
-            id="kz-name"
-            className="k-input mt-2 w-full"
-            value={name}
-            maxLength={20}
-            autoComplete="off"
-            spellCheck={false}
-            placeholder="For example, Asha"
-            onChange={(e) => setName(e.target.value)}
-          />
-
-          <fieldset className="mt-6">
-            <legend className="font-bold">Age</legend>
-            <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Age">
-              {AGE_BANDS.map((b) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={age === b.id}
-                  onClick={() => setAge(b.id)}
-                  className={`min-h-16 rounded-xl border px-2 font-bold transition ${age === b.id ? 'border-brand bg-brand-soft text-brand' : 'border-line hover:border-ink/30'}`}
-                >
-                  {b.label}
-                </button>
-              ))}
-            </div>
-            <p className="mt-2 text-sm text-ink-soft">Sets where each world starts. Every world still adapts as they play.</p>
-          </fieldset>
-
-          <fieldset className="mt-6">
-            <legend className="font-bold">Badge colour</legend>
-            <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Badge colour">
-              {AVATAR_COLOURS.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={avatar === c.id}
-                  aria-label={c.name}
-                  onClick={() => setAvatar(c.id)}
-                  className={`relative grid size-12 place-items-center rounded-full ring-offset-2 transition ${avatar === c.id ? 'ring-2 ring-ink' : ''}`}
-                  style={{ background: c.bg }}
-                >
-                  {avatar === c.id && <Check size={20} color={c.fg} aria-hidden />}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
-          <div className="mt-7 flex items-center gap-3 rounded-xl bg-bg p-3">
-            <Avatar name={name || 'K'} colour={avatar} size={48} />
-            <div className="min-w-0">
-              <p className="truncate font-black">{name.trim() || 'Your name'}</p>
-              <p className="text-sm text-ink-soft">{AGE_BANDS.find((b) => b.id === age)!.label}</p>
-            </div>
-          </div>
-
-          <button type="submit" disabled={!ready} className="mt-6 inline-flex min-h-16 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 text-lg font-black text-white transition hover:brightness-110 disabled:opacity-50">
-            Start playing <ArrowRight size={20} aria-hidden />
-          </button>
-        </form>
+        {/* phones: once a grown-up starts the account steps, they come first */}
+        <div className={`self-start ${step.at !== 'start' || signedIn || waiting ? 'order-first lg:order-none' : ''}`}>{right}</div>
       </div>
     </main>
+  )
+}
+
+/** Signed in: choose which child is playing, or add children (first name, age band and badge only). */
+function Family() {
+  const cloud = useCloud()
+  const fam = useFamily()
+  const busy = cloud.status === 'syncing' || cloud.status === 'loading'
+  return (
+    <div className="flex flex-col gap-4">
+      {fam.children.length > 0 && (
+        <section aria-labelledby="pick-h" className="kz-card rounded-2xl border border-line bg-white p-5 shadow-card sm:p-7">
+          <h2 id="pick-h" className="text-2xl font-black">Who is playing?</h2>
+          <ul className="mt-4 flex flex-col gap-2">
+            {fam.children.map((c) => (
+              <li key={c.id}>
+                <button type="button" onClick={() => switchChild(c.id)} className="flex min-h-16 w-full items-center gap-3 rounded-2xl border border-line px-3 py-2 text-left hover:border-ink/30">
+                  <Avatar name={c.name} colour={c.avatar} size={48} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-lg font-black">{c.name}</span>
+                    <span className="block text-sm text-ink-soft">{AGE_BANDS.find((b) => b.id === c.ageBand)?.label}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-bold text-brand">Play <ArrowRight size={18} aria-hidden /></span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {busy && !fam.children.length ? (
+        <p className="rounded-2xl border border-line p-5 text-ink-soft" role="status">Getting your family ready…</p>
+      ) : (
+        <ProfileForm
+          idPrefix="add"
+          title={fam.children.length ? 'Add another child' : 'Add your first child'}
+          lead="First name or nickname, age and a badge colour. No email or photo."
+          submitLabel="Add child"
+          onSubmit={(p) => addChildLater(p)}
+        />
+      )}
+      {cloud.user && (
+        <p className="text-sm text-ink-soft">
+          Signed in as {cloud.user.email || cloud.user.name}.{' '}
+          <button type="button" className="font-bold text-brand underline-offset-4 hover:underline" onClick={() => void signOut()}>Sign out</button>
+        </p>
+      )}
+    </div>
   )
 }

@@ -21,8 +21,10 @@ Shared across every world:
 - **One Settings screen:** sound, reading voice speed, text size and reduced motion.
 - **Grown-ups area** (behind a multiplication question): a 14-day chart across worlds, a per-world table, each
   world's own dashboard (Word Wonders, Puzzle Quest, Brain Gym, Map Explorer) and reset.
-- **Optional sign-in for grown-ups:** in the grown-ups area, Sign in with Google keeps progress on every device
-  (Firebase; only progress is saved; children never need it).
+- **Players and an optional family account:** several children can play on one device, each with their own
+  stars and settings. "Play on this device" needs no account; a grown-up can create a family account (email and
+  password, or Google on the web) to keep every child's progress on all devices. Only names, ages and progress are
+  saved (Firebase); children never type an email.
 
 Look: big, colourful and touch-first for young children: 3D pictures (Fluent Emoji 3D) for every object, 64 px
 minimum touch targets, content that fills the screen on phones, tablets and desktops, and rounds that move on by

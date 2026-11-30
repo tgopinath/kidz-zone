@@ -1,3 +1,4 @@
+import { updateActiveChild } from '../shared/family'
 import { Check, Play } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { say } from '../shared/speech'
@@ -50,6 +51,11 @@ export function SettingsScreen() {
   const s = useShared()
   const p = s.profile!
   const set = shared.updateSettings
+  // the family list (profile switcher) shows the same name, age and badge
+  const setProfile = (np: typeof p) => {
+    shared.setProfile(np)
+    updateActiveChild({ name: np.name, ageBand: np.ageBand, avatar: np.avatar })
+  }
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6 sm:pt-10">
       <PageTitle eyebrow="For every world" title="Settings" lead="One profile and one set of choices, used by all six worlds." />
@@ -57,15 +63,15 @@ export function SettingsScreen() {
       <Eyebrow className="mb-2">Profile</Eyebrow>
       <Card className="mb-8 divide-y divide-line">
         <Row title="Name">
-          <input className="k-input w-full max-w-xs" aria-label="Name" value={p.name} maxLength={20} onChange={(e) => shared.setProfile({ ...p, name: e.target.value })} onBlur={(e) => !e.target.value.trim() && shared.setProfile({ ...p, name: 'Explorer' })} />
+          <input className="k-input w-full max-w-xs" aria-label="Name" value={p.name} maxLength={20} onChange={(e) => setProfile({ ...p, name: e.target.value })} onBlur={(e) => !e.target.value.trim() && setProfile({ ...p, name: 'Explorer' })} />
         </Row>
         <Row title="Age" hint="Each world starts at this level.">
-          <Segmented label="Age" value={p.ageBand} options={AGE_BANDS} onChange={(ageBand) => shared.setProfile({ ...p, ageBand })} />
+          <Segmented label="Age" value={p.ageBand} options={AGE_BANDS} onChange={(ageBand) => setProfile({ ...p, ageBand })} />
         </Row>
         <Row title="Badge colour">
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Badge colour">
             {AVATAR_COLOURS.map((c) => (
-              <button key={c.id} type="button" role="radio" aria-checked={p.avatar === c.id} aria-label={c.name} onClick={() => shared.setProfile({ ...p, avatar: c.id })} className={`grid size-11 place-items-center rounded-full ring-offset-2 ${p.avatar === c.id ? 'ring-2 ring-ink' : ''}`} style={{ background: c.bg }}>
+              <button key={c.id} type="button" role="radio" aria-checked={p.avatar === c.id} aria-label={c.name} onClick={() => setProfile({ ...p, avatar: c.id })} className={`grid size-11 place-items-center rounded-full ring-offset-2 ${p.avatar === c.id ? 'ring-2 ring-ink' : ''}`} style={{ background: c.bg }}>
                 {p.avatar === c.id && <Check size={18} color={c.fg} aria-hidden />}
               </button>
             ))}
