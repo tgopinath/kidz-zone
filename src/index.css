@@ -63,7 +63,7 @@
   --color-lilac-200: #dcd6f0;
   --color-lilac-300: #c3b9e6;
 
-  /* Virtual Pet Universe's colour names, toned */
+  /* extra colour names used by the worlds, toned */
   --font-body: Lato, "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
   --color-candy: #d6457c;
   --color-sky: #3aa6d0;
@@ -133,66 +133,6 @@ button { cursor: pointer; }
 @utility bbtn-ghost { @apply bbtn border border-line bg-white text-ink hover:border-primary hover:bg-primary-soft; }
 @utility bchip { @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-bold; }
 @utility btile { @apply rounded-xl border-2 border-line bg-white font-display font-bold text-ink transition hover:-translate-y-0.5 hover:border-primary hover:shadow-soft active:scale-95 disabled:pointer-events-none; }
-
-/* My Supermarket's component utilities (renamed s… for the same reason) */
-@utility spanel { @apply rounded-2xl bg-white/95 shadow-panel ring-1 ring-black/5 backdrop-blur; }
-@utility sbtn { @apply inline-flex min-h-16 items-center justify-center gap-2 rounded-2xl px-6 py-3 text-xl font-black transition active:scale-95 disabled:opacity-50 disabled:active:scale-100; }
-@utility sbtn-primary { @apply sbtn bg-primary text-white hover:bg-primary-dark; }
-@utility sbtn-green { @apply sbtn bg-emerald-700 text-white hover:bg-emerald-800; }
-@utility sbtn-blue { @apply sbtn bg-sky-700 text-white hover:bg-sky-800; }
-@utility sbtn-ghost { @apply sbtn bg-white text-ink ring-1 ring-black/10 hover:bg-primary-soft; }
-@utility schip { @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-bold; }
-
-/* KidZ Zone eyebrow label */
-@utility eyebrow { @apply text-xs font-bold uppercase tracking-[0.12em] text-ink-soft; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-html.high-contrast { --color-muted: #3d4354; --color-ink-soft: #3d4354; --color-line: #9aa0ae; }
-
-@keyframes shake-x { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-.animate-shake { animation: shake-x 0.4s ease; }
-@keyframes pop-in { 0% { transform: scale(0.7); opacity: 0; } 60% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
-.animate-pop { animation: pop-in 0.3s ease-out both; }
-
-/* ---------- worlds: one accent each (AA on white) ---------- */
-.w-words { --color-primary: #9a2f80; --color-primary-dark: #7c2366; --color-primary-soft: #fbeaf6; --kz-accent: #9a2f80; --kz-soft: #fbeaf6; }
-.w-garden { --kz-accent: #157a48; --kz-soft: #e3f3ea; }
-.w-money { --color-primary: #a84a0b; --color-primary-dark: #8a3c08; --color-primary-soft: #fdeee2; --kz-accent: #a84a0b; --kz-soft: #fdeee2; }
-.w-puzzles { --kz-accent: #0e66a3; --kz-soft: #e4f1fa; }
-.w-brain { --color-primary: #6236c9; --color-primary-dark: #4c27a6; --color-primary-soft: #efeafc; --color-secondary: #1f6fb2; --color-accent: #b4610e; --kz-accent: #6236c9; --kz-soft: #efeafc; }
-.w-pets { --color-primary: #b3264e; --color-primary-dark: #921d3f; --color-primary-soft: #fce8ee; --kz-accent: #b3264e; --kz-soft: #fce8ee; }
-.w-maps { --color-primary: #0a7470; --color-primary-dark: #075a57; --color-primary-soft: #e1f3f2; --color-secondary: #e0a52e; --color-secondary-soft: #fbf1da; --color-accent: #c4552a; --color-accent-soft: #fbe7de; --kz-accent: #0a7470; --kz-soft: #e1f3f2; }
-.w-shop { --color-primary: #4a6b12; --color-primary-dark: #3a540e; --color-primary-soft: #eef4e1; --kz-accent: #4a6b12; --kz-soft: #eef4e1; }
-
-/* Map Explorer: grid items may shrink (its canvases start at a fixed size) */
-.w-maps .grid > * { min-width: 0; }
-/* Map Explorer's map paths */
-.w-maps .map-region { transition: fill 0.2s ease, opacity 0.2s ease; cursor: pointer; outline: none; }
-.w-maps .map-region:focus-visible { stroke: var(--color-primary); stroke-width: 3; }
-.w-maps .map-label { pointer-events: none; font-family: var(--font-display); font-weight: 700; fill: #1f2433; paint-order: stroke; stroke: rgba(255, 255, 255, 0.9); stroke-linejoin: round; }
-
-/* ---------- phone apps (src/shared/native.ts) ----------
-   html.k-android = Android app (Material 3 bars); html.k-ios = iPhone app (HIG bars). The web header, world bar
-   title and tab bar give way to the native bars. While a game runs (html.kz-immersive) there is no tab bar. */
-html:is(.k-android, .k-ios) :is(.kz-web-only, .w-maps .m3-web) { display: none !important; }
-html:not(.k-android):not(.k-ios) .kz-app-only { display: none !important; }
-html.k-android body, html.k-ios body { background: var(--color-bg); }
-html.k-android.kz-immersive .md-navigation-bar, html.k-ios.kz-immersive .ios-tabbar { display: none !important; }
-html.k-android.kz-immersive body { padding-bottom: var(--md-inset-bottom, 0px) !important; }
-html.k-ios.kz-immersive body { padding-bottom: env(safe-area-inset-bottom) !important; }
-html.k-android.kz-onboarding :is(.md-top-app-bar, .md-navigation-bar), html.k-ios.kz-onboarding :is(.ios-navbar, .ios-largetitle, .ios-tabbar) { display: none !important; }
-html.k-ios.kz-onboarding body { padding-top: env(safe-area-inset-top) !important; }
-html.k-android .kz-card { border-radius: 16px; box-shadow: none; border-color: transparent; background: var(--md-sys-color-surface-container-low, #fff); }
-html.k-ios body { background: var(--ios-grouped, #f2f2f7); }
-html.k-ios .kz-card { border-radius: 22px; box-shadow: none; border-color: transparent; background: var(--ios-grouped2, #fff); }
-html.k-ios :is(a, button):active { opacity: 0.6; }
-/* the iOS kit tints every link; links styled by the worlds' own classes keep their colours */
-html.k-ios a[class] { color: revert-layer; }
-html.k-android .bcard { border-radius: 16px; box-shadow: none; border-color: transparent; background: var(--md-sys-color-surface-container-low, #fff); }
-html.k-ios .bcard { border-radius: 22px; box-shadow: none; border-color: transparent; background: var(--ios-grouped2, #fff); }
 
 /* ---------- phone looks: screen transitions in each platform's own style (useScreenTransition in Layout.tsx) ---------- */
 html:is(.k-android, .k-ios) body { overflow-x: clip; }

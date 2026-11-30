@@ -93,14 +93,10 @@ function itemFor(world: WorldId, ctx: MixContext, rng: () => number): MixItem {
       const g = pick(rng, BRAIN_GAMES.filter((b) => b.ages.includes(ctx.ageBand)))
       return { world, activityId: g.id, title: g.title, subtitle: 'A one-minute brain game', href: `/brain/play/${g.id}` }
     }
-    case 'pets':
-      return { world, activityId: 'care', anyInWorld: true, title: 'Look after your pet', subtitle: 'Feed, play or train it', href: '/pets' }
     case 'maps': {
       const g = young ? MAP_GAMES[0] : pick(rng, MAP_GAMES)
       return { world, activityId: g.id, title: g.title, subtitle: 'India and the world', href: g.href }
     }
-    case 'shop':
-      return { world, activityId: 'shop', anyInWorld: true, title: 'Go shopping', subtitle: 'Fill a trolley and pay at the till', href: '/shop' }
   }
 }
 

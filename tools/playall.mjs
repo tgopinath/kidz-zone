@@ -23,7 +23,6 @@ const SIZES = (opt('sizes') || '375x667,414x896,768x1024,1024x768,1440x900,1920x
 
 const BRAIN = ['object-memory', 'visual-riddles', 'card-match', 'sequence-recall', 'tangram', 'maze', 'sliding-puzzle', 'kids-sudoku', 'fast-compare', 'color-word', 'word-scramble', 'quick-decision', 'symbol-spot', 'jigsaw', 'river-crossing', 'sequence-puzzle', 'reaction-test', 'odd-one-out', 'balance-challenge', 'find-different', 'logic-questions', 'quick-math', 'number-compare', 'number-patterns', 'target-finder', 'distraction-test', 'shape-assembly', 'drag-math', 'arithmetic-race', 'missing-number', 'shadow-match', 'mirror-image', 'shape-patterns', 'complete-pattern', 'rotation-patterns', 'block-build', 'shape-rotation'];
 const MAPS = ['find-country', 'match-flags', 'guess-capital', 'landmark-detective', 'food-explorer', 'continent-challenge', 'identify-country', 'identify-state', 'find-capital', 'district-explorer', 'neighbours', 'daily'];
-const PET_GAMES = ['Ball Catch', 'Obstacle Run', 'Hide & Seek', 'Bubble Pop', 'Memory Match', 'Treasure Hunt'];
 
 /** A game: where it lives, how to start it, and how it ends. kind: 'rounds' (ends with the celebration),
  *  'puzzle' (explore with taps, then finish), 'endless' (check that three rounds move on by themselves). */
@@ -36,13 +35,10 @@ const GAMES = [
   { world: 'garden', id: 'level-1', route: '/garden', start: ['Play level'], kind: 'rounds', done: '.w-garden .result' },
   { world: 'puzzles', id: 'adaptive', route: '/puzzles', start: ['Start here', 'Continue playing', 'Play'], kind: 'endless' },
   { world: 'money', id: 'challenges', route: '/money', start: ['Challenge Mode'], kind: 'endless' },
-  ...PET_GAMES.map((name) => ({ world: 'pets', id: name.toLowerCase().replace(/\W+/g, '-'), route: '/pets', pet: name, kind: 'puzzle', exploreMs: 0 })),
-  { world: 'shop', id: 'money-quiz', route: '/shop', start: ['Money Learning'], kind: 'rounds' },
-  { world: 'shop', id: 'maths-quiz', route: '/shop', start: ['Maths Challenge'], kind: 'rounds' },
 ].filter((g) => (!opt('only') || opt('only').split(',').includes(g.world)) && (!opt('games') || opt('games').split(',').includes(g.id)));
 
 const profile = { name: 'Asha', ageBand: '7-9', avatar: 'teal', createdAt: Date.now() };
-const SEED = `localStorage.setItem('kidzzone:v1', JSON.stringify({ version: 1, profile: ${JSON.stringify(profile)}, settings: { sound: false, voice: 'normal', textSize: 'normal', reducedMotion: false }, worlds: {}, log: [], wallet: 40, mix: null, imported: ['__first-run'] }))`;
+const SEED = `localStorage.setItem('kidzzone:v1', JSON.stringify({ version: 1, profile: ${JSON.stringify(profile)}, settings: { sound: false, voice: 'normal', textSize: 'normal', reducedMotion: false }, worlds: {}, log: [], mix: null, imported: ['__first-run'] }))`;
 
 // ---------- in-page helpers ----------
 const PAGE = String.raw`
@@ -119,18 +115,7 @@ async function playOne(c, g, w, h) {
     if (k.scroll) res.scroll = Math.max(res.scroll, k.scroll);
   };
   // start
-  if (g.pet) {
-    const needsPet = await ev(c, `!!__pa.byText(['Enter Adoption Center'])`);
-    for (const step of needsPet ? [['Enter Adoption Center'], null, ['Adopt', 'Choose', 'Take'], ['Adopt']] : []) {
-      if (step === null) { const p = await ev(c, `(()=>{const b=[...document.querySelectorAll('.w-pets button')].filter(e=>__pa.vis(e)&&/puppy|kitten|bunny|panda|fox|dog|cat/i.test(e.innerText+e.getAttribute('aria-label')))[0]; if(!b) return null; const r=b.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}})()`); if (p) await click(c, p.x, p.y); await sleep(1200); continue; }
-      const t = await ev(c, `__pa.byText(${JSON.stringify(step)}, '.kz-bar-inner')`);
-      if (t) { await click(c, t.x, t.y); await sleep(1400); }
-    }
-    for (const step of [['🎮 Play', 'Play'], [g.pet], ['Start']]) {
-      const t = await ev(c, `(()=>{ const all=[...document.querySelectorAll('.w-pets button, .w-pets a')].filter(e=>__pa.shown(e)&&!e.closest('.kz-bar-inner')); const w=${JSON.stringify(step)}; const t=(e)=>(e.innerText||e.getAttribute('aria-label')||'').trim().toLowerCase(); const ws=w.map(x=>x.toLowerCase().replace('🎮 ','')); const el=all.find(e=>ws.includes(t(e)))||all.find(e=>ws.some(x=>t(e).startsWith(x)))||all.find(e=>ws.some(x=>t(e).includes(x))); if(!el) return null; el.scrollIntoView({block:'center'}); const r=el.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2,name:el.innerText.slice(0,20)} })()`);
-      if (t) { await click(c, t.x, t.y); await sleep(1400); }
-    }
-  } else if (g.start) {
+  if (g.start) {
     for (let i = 0; i < 2; i++) {
       const t = await ev(c, `__pa.byText(${JSON.stringify(g.start)})`);
       if (!t) break;

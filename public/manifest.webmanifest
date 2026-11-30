@@ -1,7 +1,7 @@
 {
   "name": "KidZ Zone",
   "short_name": "KidZ Zone",
-  "description": "Words, reading, money, puzzles, brain games, a pet, maps and a supermarket for children aged 4 to 12.",
+  "description": "Words, reading, puzzles, brain games, maps and real rupee money for children aged 4 to 12.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

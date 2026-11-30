@@ -1,10 +1,10 @@
 /**
  * How a device's saves and the grown-up's cloud copy are combined on sign-in (pure, unit-tested).
  * Rule of thumb: never lose progress. The shared summary is merged world by world (the side with more XP wins),
- * activity logs are joined, the jar keeps the larger amount; each world's own save comes from whichever side
+ * activity logs are joined; each world's own save comes from whichever side
  * has more progress in that world. This device keeps its own settings and child profile when it has one.
  */
-import { LOG_LIMIT, STORAGE_KEY, WORLD_IDS, type SharedState, type WorldId, type WorldProgress } from './store'
+import { LOG_LIMIT, sanitize, STORAGE_KEY, WORLD_IDS, type SharedState, type WorldId, type WorldProgress } from './store'
 
 /** localStorage keys kept in the grown-up's account, and the world each one belongs to. */
 export const SYNC_KEYS: { key: string; world: WorldId | null; prefix?: boolean }[] = [
@@ -14,7 +14,6 @@ export const SYNC_KEYS: { key: string; world: WorldId | null; prefix?: boolean }
   { key: 'money-master:', world: 'money', prefix: true },
   { key: 'puzzle-quest/v1', world: 'puzzles' },
   { key: 'braingym:v1', world: 'brain' },
-  { key: 'vpu-save-v1', world: 'pets' },
   { key: 'imx-progress-v1', world: 'maps' },
 ]
 
@@ -24,7 +23,10 @@ export const worldOfKey = (k: string): WorldId | null => SYNC_KEYS.find((s) => (
 const better = (a: WorldProgress, b: WorldProgress) => (a.xp !== b.xp ? a.xp > b.xp : a.plays !== b.plays ? a.plays > b.plays : a.lastAt >= b.lastAt)
 
 /** Merge two shared summaries without losing progress from either. */
-export function mergeShared(local: SharedState | null, cloud: SharedState | null): SharedState | null {
+export function mergeShared(localIn: SharedState | null, cloudIn: SharedState | null): SharedState | null {
+  // older saves may still hold the removed Pets and Shop worlds: drop them on both sides
+  const local = localIn && sanitize(localIn)
+  const cloud = cloudIn && sanitize(cloudIn)
   if (!local) return cloud
   if (!cloud) return local
   const worlds = { ...local.worlds }
@@ -49,7 +51,6 @@ export function mergeShared(local: SharedState | null, cloud: SharedState | null
     profile: local.profile ?? cloud.profile,
     worlds,
     log,
-    wallet: Math.max(local.wallet ?? 0, cloud.wallet ?? 0),
     mix: local.mix ?? cloud.mix,
     imported: [...new Set([...(local.imported ?? []), ...(cloud.imported ?? [])])],
   }

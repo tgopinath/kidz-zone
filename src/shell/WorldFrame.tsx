@@ -14,8 +14,7 @@ export interface WorldTab {
 
 /**
  * The shared frame every world sits in: a world bar (back to its group, name, the world's own sections,
- * sound) and the world's accent on a scope class (.w-<id>). `fill` gives full-screen worlds (the 3D shop,
- * the pet world) a box that fills the rest of the viewport.
+ * sound) and the world's accent on a scope class (.w-<id>). `fill` gives full-screen worlds a box that fills the rest of the viewport.
  */
 export function WorldFrame({ world, tabs, actions, fill = false, children, className = '' }: { world: WorldId; tabs?: WorldTab[]; actions?: ReactNode; fill?: boolean; children: ReactNode; className?: string }) {
   const m = worldMeta(world)

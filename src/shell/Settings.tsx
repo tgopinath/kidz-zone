@@ -52,7 +52,7 @@ export function SettingsScreen() {
   const set = shared.updateSettings
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6 sm:pt-10">
-      <PageTitle eyebrow="For every world" title="Settings" lead="One profile and one set of choices, used by all eight worlds." />
+      <PageTitle eyebrow="For every world" title="Settings" lead="One profile and one set of choices, used by all six worlds." />
 
       <Eyebrow className="mb-2">Profile</Eyebrow>
       <Card className="mb-8 divide-y divide-line">

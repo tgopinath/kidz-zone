@@ -1,6 +1,6 @@
 # KidZ Zone
 
-One app for children aged 4 to 12, with eight worlds and one profile, one set of stars and one grown-ups area.
+One app for children aged 4 to 12, with six worlds and one profile, one set of stars and one grown-ups area.
 
 Live: https://kidz-zone-mu.vercel.app
 
@@ -8,12 +8,10 @@ Live: https://kidz-zone-mu.vercel.app
 |---|---|---|---|
 | Learn | Words | Word Wonders | 314 words in 25 categories that move and speak; Find the Object lessons with spaced revision |
 | Learn | Word Garden | Word Garden | 40 levels of cards: match the picture, find the missing letter, spell with tiles, then sentences, opposites and rhymes |
-| Learn | Money | Money Master | Real RBI specimen notes and coins at true relative size; make amounts, endless challenges |
 | Play | Puzzles | Puzzle Quest | Eight adaptive puzzle types (jigsaw, shapes, numbers, stories, memory, logic, patterns, mazes) |
 | Play | Brain Gym | Brain Gym | 37 mini-games in eight zones, ten levels each, daily challenges |
-| Play | Pets | Virtual Pet Universe | Adopt a pet and raise it from Baby to Legendary: feed, play, train, dress up, decorate |
 | Explore | Maps | Map Explorer | India's 28 states, 8 Union Territories and every district on official boundaries, plus a 3D globe; EN/Tamil read-aloud |
-| Explore | Shop | My Supermarket | A 3D supermarket with seven aisles, prices in rupees, a trolley, a till and change to count; AR/VR modes |
+| Explore | Money | Money Master | Real RBI specimen notes and coins at true relative size; make amounts, endless challenges |
 
 Shared across every world:
 
@@ -22,10 +20,9 @@ Shared across every world:
 - **Today's mix:** four short activities from four worlds that suit the age band, the same all day.
 - **One Settings screen:** sound, reading voice speed, text size and reduced motion.
 - **Grown-ups area** (behind a multiplication question): a 14-day chart across worlds, a per-world table, each
-  world's own dashboard (Word Wonders, Puzzle Quest, Brain Gym, Map Explorer, My Supermarket) and reset.
+  world's own dashboard (Word Wonders, Puzzle Quest, Brain Gym, Map Explorer) and reset.
 - **Optional sign-in for grown-ups:** in the grown-ups area, Sign in with Google keeps progress on every device
   (Firebase; only progress is saved; children never need it).
-- **A play-money jar:** money challenges and shopping trips add rupees; the Shop swaps them for shop coins.
 
 Look: big, colourful and touch-first for young children: 3D pictures (Fluent Emoji 3D) for every object, 64 px
 minimum touch targets, content that fills the screen on phones, tablets and desktops, and rounds that move on by
@@ -46,7 +43,7 @@ node tools/playall.mjs http://localhost:4173  # plays every game start to finish
 node tools/art3d.mjs <fluent-emoji-3d/assets> # rebuild public/art3d after adding emoji
 ```
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for how the eight apps were brought together.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for how the six apps were brought together.
 
 ## Sources and licences
 
@@ -59,8 +56,8 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for how the eight apps were brought toget
   country data from mledoze/countries (ODbL); photos from Wikimedia Commons, credited under each photo.
 - Speech uses the device's own voices (Web Speech API; native text-to-speech inside the phone apps).
 
-Progress stays on the device (localStorage and IndexedDB) unless a grown-up signs in to keep a copy in their own
-account. No ads, no tracking. The Pets world's optional cloud
-save only switches on when `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set at build time; they are not.
+Progress stays on the device (localStorage) unless a grown-up signs in to keep a copy in their own account. No ads,
+no tracking. The Pets (Virtual Pet Universe) and Shop (My Supermarket) worlds were removed on 2026-11-30; those
+apps stay standalone, and older saves that mention them still load.
 
 Designed and built by Gopinath Thandapani with AI-assisted coding.

@@ -153,22 +153,25 @@ export function Home() {
       <ContinueBanner />
       <TodayMix />
 
+      {/* six worlds, two per group: groups stack on phones and stand side by side as three columns on wide screens */}
+      <div className="lg:mb-12 lg:grid lg:grid-cols-3 lg:grid-rows-[auto_1fr_1fr] lg:gap-x-6">
       {GROUPS.map((g) => (
-        <section key={g.id} aria-labelledby={`g-${g.id}`} className="mb-12">
-          <div className="mb-4 flex items-end justify-between gap-3">
+        <section key={g.id} aria-labelledby={`g-${g.id}`} className="mb-12 lg:row-span-3 lg:mb-0 lg:grid lg:grid-rows-subgrid">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-x-3">
             <div>
               <Eyebrow>{g.blurb}</Eyebrow>
               <h2 id={`g-${g.id}`} className="text-2xl font-black">{g.name}</h2>
             </div>
             <Link to={g.href} className="inline-flex min-h-16 shrink-0 items-center gap-1 font-bold text-brand hover:underline">All of {g.name} <ArrowRight size={16} aria-hidden /></Link>
           </div>
-          <ul data-mk="stagger" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          <ul data-mk="stagger" className="grid grid-cols-2 gap-3 sm:gap-4 lg:row-span-2 lg:grid-cols-1 lg:grid-rows-subgrid">
             {worldsIn(g.id).map((w) => (
               <li key={w.id}><WorldCard id={w.id} /></li>
             ))}
           </ul>
         </section>
       ))}
+      </div>
     </div>
   )
 }

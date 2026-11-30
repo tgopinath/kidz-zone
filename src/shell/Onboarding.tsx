@@ -25,10 +25,10 @@ export function Onboarding() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-6 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:py-14">
         <section>
           <Logo />
-          <p className="eyebrow mt-10">Eight worlds, one place</p>
+          <p className="eyebrow mt-10">Six worlds, one place</p>
           <h1 className="mt-2 text-4xl leading-[1.1] font-black tracking-tight sm:text-5xl">Where shall we play today?</h1>
           <p className="mt-4 max-w-xl text-lg text-ink-soft">
-            Words, reading, money, puzzles, brain games, a pet to raise, maps of India and the world, and a supermarket. One profile, one set of stars.
+            Words, first reading, puzzles, brain games, maps of India and the world, and real rupee money. One profile, one set of stars.
           </p>
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {WORLDS.map((w) => (

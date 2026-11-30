@@ -14,12 +14,12 @@ import { Celebration } from './components/Celebration';
 import { moneyImage } from './components/money/Money';
 import { useSearchParams } from 'react-router-dom';
 import { WorldFrame } from '../../shell/WorldFrame';
-import { record, shared, useShared } from '../../shared/store';
+import { record, useShared } from '../../shared/store';
 import { challengeAt } from './lib/challenges';
 import './money.css';
 
 /** Money Master inside KidZ Zone: the same table, bank and challenges; sound follows the shared setting and every
- * finished challenge adds stars and ₹20 of play money to the jar that the Shop world can spend. */
+ * finished challenge adds stars to the shared progress. */
 export default function MoneyWorld() {
   const money = useMoney();
   useEffect(() => DENOMINATIONS.forEach((d) => void (new Image().src = moneyImage(d))), []);
@@ -27,7 +27,7 @@ export default function MoneyWorld() {
   const values = useMemo(() => items.map((i) => i.value), [items]);
   const total = sumValues(values);
 
-  const { settings, wallet } = useShared();
+  const { settings } = useShared();
   useEffect(() => setMuted(!settings.sound), [settings.sound]);
 
   const levelRef = useRef(0);
@@ -35,7 +35,6 @@ export default function MoneyWorld() {
     sfx.win();
     const i = levelRef.current;
     record('money', { id: 'challenge', title: challengeAt(i).title, stars: 3, xp: 15, level: i + 1, levelLabel: `Challenge ${i + 1}` });
-    shared.addMoney(20);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // ?view=challenges (from Today's mix) opens straight into challenge mode
@@ -95,7 +94,6 @@ export default function MoneyWorld() {
       world="money"
       actions={
         <>
-          <span className="hidden items-center gap-1 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-bold sm:inline-flex" title="Play money jar, spend it in the Shop">Jar ₹{wallet}</span>
           <ChallengeToggle on={challenges.on} stars={challenges.completed.length} onToggle={challenges.toggle} />
         </>
       }

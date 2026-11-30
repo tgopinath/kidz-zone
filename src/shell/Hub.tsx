@@ -9,9 +9,9 @@ import { useMotionKit, Words } from './motion'
 import { Eyebrow } from './ui'
 
 const LEAD: Record<GroupId, string> = {
-  learn: 'Grow words with moving pictures, read your first words in the garden, and count real rupee notes and coins.',
-  play: 'Puzzles that adapt to you, quick brain games, and a pet that needs you every day.',
-  explore: 'Every state and district of India, the whole world on a globe, and a supermarket to shop in.',
+  learn: 'Grow words with moving pictures and read your first words in the garden.',
+  play: 'Puzzles that adapt to you and quick brain games that train memory, focus and logic.',
+  explore: 'Every state and district of India, the whole world on a globe, and real rupee notes and coins to count.',
 }
 
 /** Learn, Play and Explore: the worlds of one group with their progress. */
@@ -43,7 +43,7 @@ export function Hub({ group }: { group: GroupId }) {
           ))}
         </span>
       </header>
-      <ul data-mk="stagger" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      <ul data-mk="stagger" className="grid max-w-4xl grid-cols-2 gap-3 sm:gap-4">
         {worlds.map((w) => (
           <li key={w.id}><WorldCard id={w.id} /></li>
         ))}

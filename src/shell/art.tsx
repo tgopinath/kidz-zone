@@ -9,7 +9,7 @@ import { worldMeta } from '../shared/worlds'
  */
 export type ArtName =
   | 'apple' | 'book' | 'lion' | 'seedling' | 'sunflower' | 'bee' | 'puzzle' | 'die' | 'bulb' | 'brain' | 'trophy' | 'star'
-  | 'dog' | 'cat' | 'fox' | 'globe' | 'elephant' | 'map' | 'cart' | 'milk' | 'bread' | 'fire' | 'wave' | 'sparkles' | 'party'
+  | 'globe' | 'elephant' | 'map' | 'fire' | 'wave' | 'sparkles' | 'party'
 
 export const artSrc = (name: ArtName) => `/shell/art/${name}.webp`
 
@@ -20,9 +20,7 @@ export const WORLD_ART: Record<WorldId, [ArtName, ArtName, ArtName] | null> = {
   money: null, // real notes and coins, drawn below
   puzzles: ['puzzle', 'die', 'bulb'],
   brain: ['brain', 'trophy', 'star'],
-  pets: ['dog', 'cat', 'fox'],
   maps: ['globe', 'elephant', 'map'],
-  shop: ['cart', 'milk', 'bread'],
 }
 
 /** motion: motion-kit effects for the picture, e.g. "pop" (springy entrance) or "float" (gentle bob). */

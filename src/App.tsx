@@ -13,15 +13,13 @@ import { ProgressScreen } from './shell/Progress'
 import { SettingsScreen } from './shell/Settings'
 import { Loading } from './shell/ui'
 
-// Every world is its own chunk, so Home loads fast and the 3D supermarket's code only loads in the Shop.
+// Every world is its own chunk, so Home loads fast and each world's code loads only when it opens.
 const WordsWorld = lazy(() => import('./worlds/words/World'))
 const GardenWorld = lazy(() => import('./worlds/garden/World'))
 const MoneyWorld = lazy(() => import('./worlds/money/World'))
 const PuzzlesWorld = lazy(() => import('./worlds/puzzles/World'))
 const BrainWorld = lazy(() => import('./worlds/brain/World'))
-const PetsWorld = lazy(() => import('./worlds/pets/World'))
 const MapsWorld = lazy(() => import('./worlds/maps/World'))
-const ShopWorld = lazy(() => import('./worlds/shop/World'))
 const ParentArea = lazy(() => import('./shell/Parent'))
 
 function Screens() {
@@ -68,9 +66,7 @@ function Screens() {
             <Route path="/money" element={<MoneyWorld />} />
             <Route path="/puzzles/*" element={<PuzzlesWorld />} />
             <Route path="/brain/*" element={<BrainWorld />} />
-            <Route path="/pets" element={<PetsWorld />} />
             <Route path="/maps/*" element={<MapsWorld />} />
-            <Route path="/shop" element={<ShopWorld />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

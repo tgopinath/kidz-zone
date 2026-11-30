@@ -36,16 +36,16 @@ export type TabId = (typeof TABS)[number]['id']
 /** Which tab a path belongs to. */
 export function tabOf(path: string): TabId {
   const seg = path.split('/')[1] ?? ''
-  if (['learn', 'words', 'garden', 'money'].includes(seg)) return 'learn'
-  if (['play', 'puzzles', 'brain', 'pets'].includes(seg)) return 'play'
-  if (['explore', 'maps', 'shop'].includes(seg)) return 'explore'
+  if (['learn', 'words', 'garden'].includes(seg)) return 'learn'
+  if (['play', 'puzzles', 'brain'].includes(seg)) return 'play'
+  if (['explore', 'maps', 'money'].includes(seg)) return 'explore'
   if (['progress', 'parent', 'settings'].includes(seg)) return 'progress'
   return 'home'
 }
 
 /** Paths where a game owns the screen: no tab bar (web and app). */
 export function isImmersive(path: string): boolean {
-  return /^\/(brain\/play|puzzles\/play|words\/play|pets|shop)(\/|$)/.test(path) || /^\/maps\/(games\/|puzzle\/|quiz)/.test(path)
+  return /^\/(brain\/play|puzzles\/play|words\/play)(\/|$)/.test(path) || /^\/maps\/(games\/|puzzle\/|quiz)/.test(path)
 }
 
 let mode: 'android' | 'ios' | null = null

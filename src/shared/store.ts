@@ -1,12 +1,12 @@
 /**
- * KidZ Zone shared layer: one child profile, one settings object and one progress summary for all eight worlds.
+ * KidZ Zone shared layer: one child profile, one settings object and one progress summary for all six worlds.
  * Each world keeps its own detailed store (under its original localStorage key, so data from the original app is
  * picked up when it lives on the same origin) and reports finished activities here through `record()`.
  * Plain TypeScript + a tiny listener set, read in React through `useShared()` (useSyncExternalStore).
  */
 import { useSyncExternalStore } from 'react'
 
-export const WORLD_IDS = ['words', 'garden', 'money', 'puzzles', 'brain', 'pets', 'maps', 'shop'] as const
+export const WORLD_IDS = ['words', 'garden', 'puzzles', 'brain', 'maps', 'money'] as const
 export type WorldId = (typeof WORLD_IDS)[number]
 export type AgeBand = '4-6' | '7-9' | '10-12'
 export type VoiceSpeed = 'slow' | 'normal' | 'fast'
@@ -65,8 +65,6 @@ export interface SharedState {
   settings: Settings
   worlds: Record<WorldId, WorldProgress>
   log: Activity[]
-  /** play money (rupees) earned in Money and Shop, spendable in Shop */
-  wallet: number
   mix: { day: string; items: MixItem[] } | null
   /** legacy app keys already summarised into `worlds` */
   imported: string[]
@@ -86,7 +84,6 @@ export function emptyState(): SharedState {
     settings: { ...DEFAULT_SETTINGS },
     worlds: Object.fromEntries(WORLD_IDS.map((w) => [w, emptyWorld()])) as Record<WorldId, WorldProgress>,
     log: [],
-    wallet: 0,
     mix: null,
     imported: [],
   }
@@ -185,6 +182,26 @@ export function resetWorld(s: SharedState, world: WorldId): SharedState {
   return { ...s, worlds: { ...s.worlds, [world]: emptyWorld() }, log: s.log.filter((a) => a.world !== world) }
 }
 
+/** Keep only the worlds this app has. Saves from older versions (with the Pets and Shop worlds, and the play-money
+ * jar) still load: their unknown worlds, log entries and fields are dropped instead of breaking totals or charts. */
+export function sanitize(s: SharedState): SharedState {
+  const base = emptyState()
+  const known = new Set<string>(WORLD_IDS)
+  const worlds = { ...base.worlds }
+  for (const w of WORLD_IDS) if (s.worlds?.[w]) worlds[w] = { ...emptyWorld(), ...s.worlds[w] }
+  const { wallet: _wallet, ...rest } = s as SharedState & { wallet?: number }
+  void _wallet
+  return {
+    ...base,
+    ...rest,
+    settings: { ...base.settings, ...s.settings },
+    worlds,
+    log: (s.log ?? []).filter((a) => known.has(a.world)),
+    mix: s.mix && s.mix.items.every((it) => known.has(it.world)) ? s.mix : null,
+    imported: s.imported ?? [],
+  }
+}
+
 /* ---------- store ---------- */
 
 function load(): SharedState {
@@ -193,8 +210,7 @@ function load(): SharedState {
     if (raw) {
       const s = JSON.parse(raw) as SharedState
       if (s.version === 1) {
-        const base = emptyState()
-        return { ...base, ...s, settings: { ...base.settings, ...s.settings }, worlds: { ...base.worlds, ...s.worlds } }
+        return sanitize(s)
       }
     }
   } catch {
@@ -237,15 +253,6 @@ export const shared = {
     const w = state.worlds[world]
     if (w.level === level && w.levelLabel === levelLabel) return
     commit({ ...state, worlds: { ...state.worlds, [world]: { ...w, level, levelLabel } } })
-  },
-  addMoney(rupees: number) {
-    commit({ ...state, wallet: Math.max(0, state.wallet + Math.round(rupees)) })
-  },
-  /** Take play money out of the jar; returns false when there is not enough. */
-  spendMoney(rupees: number): boolean {
-    if (rupees <= 0 || state.wallet < rupees) return false
-    commit({ ...state, wallet: state.wallet - Math.round(rupees) })
-    return true
   },
   setMix(day: string, items: MixItem[]) {
     commit({ ...state, mix: { day, items } })

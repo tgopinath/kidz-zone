@@ -1,7 +1,7 @@
 # KidZ Zone architecture
 
-KidZ Zone brings eight children's apps into one Vite + React 19 + TypeScript app: Word Wonders, Word Garden,
-Money Master, Puzzle Quest, Brain Gym, Virtual Pet Universe, Map Explorer and My Supermarket. Each became a
+KidZ Zone brings six children's apps into one Vite + React 19 + TypeScript app: Word Wonders, Word Garden,
+Puzzle Quest, Brain Gym, Map Explorer and Money Master. Each became a
 **world**: its code was copied in (the source folders were not changed), mounted under one router, and given
 the same type, palette, frame and settings. A thin shared layer owns the child profile, settings, progress
 summary, Today's mix and the grown-ups area.
@@ -16,12 +16,14 @@ flowchart LR
   end
   B[Browser] --> L[kidz-zone-mu.vercel.app<br/>static Vite build]
   L --> K[Kolam kits from GitHub Pages<br/>kolam-m3.js / kolam-ios.js]
-  L --> S[(localStorage + IndexedDB<br/>on the device only)]
-  L -. optional, env-gated .-> SB[(Supabase cloud save<br/>Pets world, off by default)]
+  L --> S[(localStorage<br/>on the device)]
+  L -. optional grown-up sign-in .-> FS[(Firestore copy<br/>gopinath-apps)]
 ```
 
-- No server, no account. Everything is saved on the device. The Pets world keeps its optional Supabase cloud
-  save behind `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (not set, so it is off).
+- No server of its own. Everything is saved on the device; a grown-up can optionally sign in to keep a copy.
+- Pets (Virtual Pet Universe) and Shop (My Supermarket) were worlds until 2026-11-30 and were removed; those apps
+  stay standalone. Older saves that still hold them load fine: `sanitize()` in `src/shared/store.ts` drops unknown
+  worlds, log entries and the old play-money jar, and `/pets` and `/shop` links fall through to Home.
 - In the Android app the Kolam M3 kit draws a Material 3 top app bar and navigation bar; in the iPhone app the
   Kolam iOS kit draws an Apple HIG navigation bar and tab bar. In a browser neither switches on
   (`?app=android`, `?app=ios`, `?app=web` preview them). See `src/shared/native.ts`.
@@ -35,27 +37,24 @@ flowchart TD
   R --> SET[/settings/] & PAR[/parent/* grown-ups, behind a sum/]
   LRN --> W1[/words/* Word Wonders<br/>nested Routes/]
   LRN --> W2[/garden Word Garden<br/>vanilla JS mounted in a route/]
-  LRN --> W3[/money Money Master/]
   PLY --> W4[/puzzles/* Puzzle Quest<br/>state routes moved to the URL/]
   PLY --> W5[/brain/* Brain Gym<br/>its own hash router, prefixed/]
-  PLY --> W6[/pets Virtual Pet Universe<br/>zustand store, full-screen box/]
   EXP --> W7[/maps/* Map Explorer<br/>Next.js pages on next/link + next/navigation shims/]
-  EXP --> W8[/shop My Supermarket<br/>React Three Fiber, WebXR/]
+  EXP --> W3[/money Money Master/]
 ```
 
 | World | Source | How it was brought in |
 |---|---|---|
 | Words | `vocab-builder` (Word Wonders) | Routes nested under `/words`; absolute links prefixed; NavBar replaced by the world bar; its Parent screen is reused in the grown-ups area. |
 | Word Garden | `word-garden` | The original `app.js` wrapped in `mountGarden(root, liveRegion, opts)`; its CSS scoped under `.w-garden` by `tools/scope-css.mjs`. Name, sound and voice come from the shared layer. |
-| Money | `money-master` | Header replaced by the world bar; challenges report stars and add ₹20 to the shared play-money jar. |
+| Money | `money-master` | Header replaced by the world bar; challenges report stars to the shared progress. |
 | Puzzles | `puzzle-quest` | Screen state (home / play / parent) moved into the URL; its global CSS scoped under `.w-puzzles`; its PIN gate replaced by the shared grown-up check. |
 | Brain Gym | `brain-gym` | Its tiny hash router now parses `#/brain/…`; its utilities renamed (`bcard`, `bbtn`…) so they never clash with Puzzle Quest's `.card` / `.btn`. |
-| Pets | `virtual-pet-universe` | Fixed full-screen root became a box under the world bar; game, trick and care actions report to the shared progress. |
 | Maps | `india-map-explorer` | Next.js app-router pages mounted as routes; `@/…`, `next/link` and `next/navigation` resolve to small shims (`src/worlds/maps/next-shim`) that add the `/maps` prefix. Boundary data in `public/maps/data`. |
-| Shop | `virtual-supermarket` | Session screens unchanged; the 3D store fills the world's box; quizzes and shopping trips report to the shared progress; the jar can be swapped for shop coins. |
 
-Every world is lazy-loaded (`React.lazy`), so Home ships about 100 kB of JavaScript and the 3D supermarket's
-three.js code loads only in the Shop.
+Every world is lazy-loaded (`React.lazy`), so Home ships about 100 kB of JavaScript and each world's code loads
+only when it opens. Groups: Learn (Words, Word Garden), Play (Puzzles, Brain Gym), Explore (Maps, Money): two
+worlds each, so Home shows three columns of two on wide screens and two-across rows on phones.
 
 ## Shared profile and progress
 
@@ -63,18 +62,18 @@ three.js code loads only in the Shop.
 flowchart LR
   subgraph World saves, original keys
     a[wordwonders:v1] --- b[word-garden-v2] --- c[money-master:*] --- d[puzzle-quest/v1]
-    e[braingym:v1] --- f[vpu-save-v1] --- g[imx-progress-v1] --- h[(IndexedDB virtual-supermarket-progress)]
+    e[braingym:v1] --- g[imx-progress-v1]
   end
   W[World code] -- record(world, id, stars, xp, level) --> S[(kidzzone:v1<br/>src/shared/store.ts)]
   W -- reads name, age, sound, voice --> S
   S --> HM[Home: totals, streak, level]
   S --> MX[Today's mix<br/>src/shared/dailyMix.ts]
   S --> PA[Grown-ups: 14-day chart, per-world table, reset]
-  PA --> WD[Each world's own dashboard<br/>Word Wonders, Puzzle Quest, Brain Gym, Map Explorer, My Supermarket]
+  PA --> WD[Each world's own dashboard<br/>Word Wonders, Puzzle Quest, Brain Gym, Map Explorer]
 ```
 
 - **Profile:** name, age band (4–6, 7–9, 10–12) and an initials badge colour. Each world's own profile is
-  mirrored from it (Brain Gym and Puzzle Quest age groups, Word Wonders difficulty, the shop's age band).
+  mirrored from it (Brain Gym and Puzzle Quest age groups, Word Wonders difficulty).
 - **Progress:** `record()` adds an activity to a capped log and to the world's summary (stars 0–3, XP, plays,
   the world's own level label). Totals, the player level, the streak and the parent chart are pure functions of it.
 - **Today's mix:** four activities from four different worlds that suit the age band, seeded by the date and the
@@ -127,10 +126,9 @@ flowchart LR
 ```
 
 - Never a wall: children play without it; only the grown-ups area offers it. Same schema and project as Kolam Auth.
-- On sign-in the cloud copy and this device are merged (per world the side with more XP wins, logs joined, the
-  larger jar kept) and saved both ways; later changes save after 1.5 s. Sign-out keeps everything on the device.
+- On sign-in the cloud copy and this device are merged (per world the side with more XP wins, logs joined) and saved both ways; later changes save after 1.5 s. Sign-out keeps everything on the device.
 - Synced keys: `kidzzone:v1` and each world's save (Word Wonders, Word Garden, Money Master, Puzzle Quest, Brain Gym,
-  Virtual Pet Universe, Map Explorer). My Supermarket keeps its IndexedDB progress on the device.
+  Map Explorer).
 - Web uses a pop-up. An address that is not in Firebase → Authentication → Authorized domains gets
   "Sign-in isn't set up for this address yet". The Android app uses the native `@capacitor-firebase/authentication`
   plugin when its shell has it (not yet: it needs the Android app registered in Firebase); the iPhone app hides the
@@ -148,8 +146,7 @@ flowchart LR
 ```
 
 - `npm test` runs the play kit tests (round flow, picture map), the cloud merge tests, the shared-layer tests (profile, progress, Today's mix, first-run import) and the source apps'
-  own engine tests (Puzzle Quest adaptive engine and store, Money Master currency and challenges, My Supermarket
-  engine).
+  own engine tests (Puzzle Quest adaptive engine and store, Money Master currency and challenges).
 - `npm run build` type-checks and builds. `node tools/check.mjs` opens every world headless in web, Android and
   iPhone modes and fails on console errors. `node tools/playall.mjs` plays every game at six sizes.
   `node tools/shots.mjs` captures the portfolio screenshots.

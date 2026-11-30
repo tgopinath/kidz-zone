@@ -13,7 +13,7 @@ describe('first-run import from the original apps', () => {
     expect(g).toMatchObject({ world: 'garden', name: 'Meera', summary: { stars: 6, plays: 3, level: 4 } })
   })
 
-  it('reads Brain Gym, Puzzle Quest, Word Wonders, Map Explorer, Money Master and Pets saves', () => {
+  it('reads Brain Gym, Puzzle Quest, Word Wonders, Map Explorer, and Money Master saves; ignores the removed Pets app', () => {
     const found = summarizeLegacy(
       store({
         'braingym:v1': { activeId: 'p1', profiles: [{ profile: { id: 'p1', name: 'Arjun' }, progress: { xp: 120, history: [{ stars: 3 }, { stars: 1 }] } }] },
@@ -30,7 +30,7 @@ describe('first-run import from the original apps', () => {
     expect(by.words).toMatchObject({ name: undefined, summary: { stars: 12, plays: 2 } }) // default name is not a real name
     expect(by.maps.summary).toMatchObject({ stars: 2, xp: 300, plays: 3 })
     expect(by.money.summary).toMatchObject({ stars: 6, plays: 2 })
-    expect(by.pets).toMatchObject({ name: undefined, summary: { xp: 40, plays: 1 } })
+    expect(by.pets).toBeUndefined()
   })
 
   it('ignores corrupt saves', () => {

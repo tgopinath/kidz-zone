@@ -15,7 +15,6 @@ const PANELS: { id: WorldId; label: string; load: () => Promise<{ default: Compo
   { id: 'puzzles', label: 'Puzzles', load: () => import('../worlds/puzzles/ParentPanel') },
   { id: 'brain', label: 'Brain Gym', load: () => import('../worlds/brain/ParentPanel') },
   { id: 'maps', label: 'Maps', load: () => import('../worlds/maps/ParentPanel') },
-  { id: 'shop', label: 'Shop', load: () => import('../worlds/shop/ParentPanel') },
 ]
 const LAZY = Object.fromEntries(PANELS.map((p) => [p.id, lazy(p.load)])) as Record<string, ComponentType>
 
@@ -102,14 +101,11 @@ function Reset() {
       money: ['money-master:stars', 'money-master:level'],
       puzzles: ['puzzle-quest/v1'],
       brain: ['braingym:v1'],
-      pets: ['vpu-save-v1'],
       maps: ['imx-progress-v1'],
-      shop: [],
     }
     const worlds = what === 'all' ? WORLD_IDS : [what]
     for (const w of worlds) {
       for (const k of keys[w]) localStorage.removeItem(k)
-      if (w === 'shop') void import('idb-keyval').then((m) => m.del('virtual-supermarket-progress'))
       shared.resetWorld(w)
     }
     if (what === 'all') shared.resetAll()
@@ -203,7 +199,7 @@ function About() {
   return (
     <Card className="mb-6 space-y-4 p-5 sm:p-6">
       <h2 className="text-2xl font-black">About KidZ Zone</h2>
-      <p className="text-ink-soft">Eight learning worlds in one app for children aged 4 to 12. Progress stays on this device.</p>
+      <p className="text-ink-soft">Six learning worlds in one app for children aged 4 to 12. Progress stays on this device.</p>
       <h3 className="text-lg font-black">Pictures and data</h3>
       <ul className="list-disc space-y-2 pl-5 text-ink-soft">
         <li>3D pictures: Fluent Emoji © Microsoft, MIT licence (github.com/microsoft/fluentui-emoji).</li>
@@ -222,7 +218,7 @@ export default function ParentArea() {
   const tabs = [{ to: '/parent', label: 'Overview', end: true }, ...PANELS.map((p) => ({ to: `/parent/${p.id}`, label: p.label, end: false })), { to: '/parent/reset', label: 'Reset', end: false }, { to: '/parent/account', label: 'Account', end: false }, { to: '/parent/about', label: 'About', end: false }]
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-10">
-      <PageTitle eyebrow="Grown-ups" title="How it is going" lead="A summary across all eight worlds, then each world’s own dashboard." />
+      <PageTitle eyebrow="Grown-ups" title="How it is going" lead="A summary across all six worlds, then each world’s own dashboard." />
       <nav aria-label="Grown-ups sections" className="mb-6 flex gap-1 overflow-x-auto border-b border-line">
         {tabs.map((t) => (
           <NavLink key={t.to} to={t.to} end={t.end} className={({ isActive }) => `-mb-px flex min-h-16 shrink-0 items-center border-b-2 px-3 font-bold ${isActive ? 'border-brand text-brand' : 'border-transparent text-ink-soft hover:text-ink'}`}>

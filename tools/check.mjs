@@ -8,7 +8,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const BASE = process.argv[2] || 'http://localhost:5440';
 const OUT = path.resolve(process.argv[3] || path.join(ROOT, '.check'));
 fs.mkdirSync(OUT, { recursive: true });
-const ROUTES = (process.env.ROUTES || '/,/learn,/play,/explore,/progress,/settings,/words,/garden,/money,/puzzles,/brain,/pets,/maps,/shop').split(',');
+const ROUTES = (process.env.ROUTES || '/,/learn,/play,/explore,/progress,/settings,/words,/garden,/money,/puzzles,/brain,/maps,/pets,/shop').split(',');
 const MODES = (process.env.MODES || 'web,android,ios').split(',');
 const SIZES = (process.env.SIZES || '390x844').split(',').map((s) => s.split('x').map(Number));
 const profile = { name: 'Asha', ageBand: '7-9', avatar: 'teal', createdAt: Date.now() };
@@ -22,7 +22,7 @@ try {
   // seed on a same-origin page that does not run the app, so the app cannot overwrite the seed
   await c.send('Page.navigate', { url: BASE + '/favicon.svg' });
   await sleep(800);
-  await c.evaluate(`localStorage.setItem('kidzzone:v1', JSON.stringify({ version: 1, profile: ${JSON.stringify(profile)}, settings: { sound: false, voice: 'normal', textSize: 'normal', reducedMotion: true }, worlds: {}, log: [], wallet: 40, mix: null, imported: ['__first-run'] }))`);
+  await c.evaluate(`localStorage.setItem('kidzzone:v1', JSON.stringify({ version: 1, profile: ${JSON.stringify(profile)}, settings: { sound: false, voice: 'normal', textSize: 'normal', reducedMotion: true }, worlds: { pets: { stars: 5, xp: 50, plays: 5, level: 1, levelLabel: '', lastAt: 1 } }, log: [{ world: 'shop', id: 'quiz', title: 'Old shop quiz', stars: 1, xp: 10, at: Date.now(), day: new Date().toISOString().slice(0, 10) }], wallet: 40, mix: null, imported: ['__first-run'] }))`); // an older save that still holds the removed Pets and Shop worlds: must load without errors
   for (const [w, h] of SIZES) {
     await c.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: w < 768 });
     for (const mode of MODES) {

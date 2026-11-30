@@ -1,5 +1,5 @@
 /**
- * First-run import from the eight original apps. Every world keeps its original localStorage key, so its own
+ * First-run import from the six original apps. Every world keeps its original localStorage key, so its own
  * screens pick that data up automatically when KidZ Zone runs on the same origin as the old app. This module
  * only builds the shared summary (stars, XP, plays, level) and a profile name from those keys.
  * The original apps lived on their own Vercel domains, so on kidz-zone's domain this normally finds nothing.
@@ -64,11 +64,5 @@ export function summarizeLegacy(get: Get): LegacySummary[] {
   const money = json<string[]>(get, 'money-master:stars')
   if (money?.length) out.push({ key: 'money-master:stars', world: 'money', summary: { stars: money.length * 3, xp: money.length * 15, plays: money.length } })
 
-  const pets = json<{ state?: { player?: { name?: string; xp?: number }; pets?: unknown[] } }>(get, 'vpu-save-v1')
-  if (pets?.state?.pets?.length) {
-    const n = pets.state.player?.name
-    out.push({ key: 'vpu-save-v1', world: 'pets', name: n && n !== 'Pet Pal' ? n : undefined, summary: { xp: pets.state.player?.xp ?? 0, plays: pets.state.pets.length } })
-  }
-  // My Supermarket saves to IndexedDB (async), so its totals are picked up by the Shop world itself.
   return out
 }
