@@ -3,7 +3,9 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { isImmersive } from '../shared/native'
 import type { WorldId } from '../shared/store'
-import { GROUPS, worldMeta } from '../shared/worlds'
+import { GROUPS, GUIDE, worldMeta } from '../shared/worlds'
+import { groupName, useT, worldName } from '../shared/i18n'
+import { KiliTip } from './Kili'
 import { WorldIcon } from './ui'
 
 export interface WorldTab {
@@ -18,6 +20,7 @@ export interface WorldTab {
  */
 export function WorldFrame({ world, tabs, actions, fill = false, children, className = '' }: { world: WorldId; tabs?: WorldTab[]; actions?: ReactNode; fill?: boolean; children: ReactNode; className?: string }) {
   const m = worldMeta(world)
+  const t = useT()
   const group = GROUPS.find((g) => g.id === m.group)!
   const box = useRef<HTMLDivElement>(null)
   // inside a game the world's section tabs step aside, so the game gets the screen
@@ -46,12 +49,12 @@ export function WorldFrame({ world, tabs, actions, fill = false, children, class
     <div data-theme="light" className={`w-${world} ${className}`} style={{ ['--kz-accent' as string]: m.accent, ['--kz-soft' as string]: m.soft }}>
       <div className="border-b border-line bg-white">
         <div className="kz-bar-inner mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2">
-          <Link to={group.href} className="kz-web-only -ml-2 flex min-h-16 items-center gap-1 rounded-2xl pr-3 pl-1 text-lg font-bold text-ink-soft hover:text-ink" aria-label={`Back to ${group.name}`}>
-            <ChevronLeft size={26} aria-hidden /> {group.name}
+          <Link to={group.href} className="kz-web-only -ml-2 flex min-h-16 items-center gap-1 rounded-2xl pr-3 pl-1 text-lg font-bold text-ink-soft hover:text-ink" aria-label={`Back to ${groupName(t, group.id)}`}>
+            <ChevronLeft size={26} aria-hidden /> {groupName(t, group.id)}
           </Link>
           <div className="kz-web-only flex items-center gap-2">
             <WorldIcon world={world} size={24} tile />
-            <span className="text-2xl font-black">{m.name}</span>
+            <span className="text-2xl font-black">{worldName(t, world)}</span>
           </div>
           {tabs && tabs.length > 1 && !playing && (
             <nav aria-label={`${m.name} sections`} className="-mx-1 flex max-w-full items-center gap-1 overflow-x-auto px-1 [scrollbar-width:none] sm:ml-4">
@@ -72,6 +75,7 @@ export function WorldFrame({ world, tabs, actions, fill = false, children, class
           )}
           <div className="ml-auto flex items-center gap-2">
             {actions}
+            {!playing && <KiliTip tip={GUIDE[world]} label={t('kili.tip')} />}
           </div>
         </div>
       </div>

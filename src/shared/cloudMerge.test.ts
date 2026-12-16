@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { aheadIn, isSynced, mergeAll, mergeShared } from './cloudMerge'
-import { emptyState, STORAGE_KEY, type SharedState } from './store'
+import { emptyState, STORAGE_KEY, WORLD_IDS, type SharedState } from './store'
 
 const st = (patch: (s: SharedState) => void) => {
   const s = emptyState()
@@ -42,7 +42,7 @@ describe('cloud merge', () => {
       return s
     }
     const m = mergeShared(old(10), old(20))! as SharedState & { wallet?: number }
-    expect(Object.keys(m.worlds).sort()).toEqual(['brain', 'garden', 'maps', 'money', 'puzzles', 'words'])
+    expect(Object.keys(m.worlds).sort()).toEqual([...WORLD_IDS].sort())
     expect(m.worlds.words.xp).toBe(20)
     expect(m.log).toHaveLength(0)
     expect(m.wallet).toBeUndefined()

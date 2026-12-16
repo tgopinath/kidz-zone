@@ -53,6 +53,18 @@ export const MAP_GAMES: { id: string; title: string; href: string }[] = [
   { id: 'food-explorer', title: 'Food Explorer', href: '/maps/games/food-explorer' },
 ]
 
+/** Stories world (ids and titles only, so Home does not load the stories). Kept in step by a unit test. */
+export const STORY_TITLES: { id: string; title: string }[] = [
+  { id: 'crow-pot', title: 'The Clever Crow and the Pot' },
+  { id: 'monkey-crocodile', title: 'The Monkey and the Crocodile' },
+  { id: 'sparrow-grain', title: 'Kuruvi and the Grain of Rice' },
+  { id: 'elephant-shade', title: 'The Elephant Who Shared Her Shade' },
+  { id: 'ant-rain', title: 'Little Ant and the Big Rain' },
+  { id: 'kili-kolam', title: 'Kili and the Kolam' },
+  { id: 'moon-kite', title: 'Meena’s Kite and the Moon' },
+  { id: 'peacock-dance', title: 'The Peacock Who Waited for Rain' },
+]
+
 /** mulberry32 on a string hash */
 export function seeded(seed: string) {
   let h = 1779033703 ^ seed.length
@@ -97,8 +109,26 @@ function itemFor(world: WorldId, ctx: MixContext, rng: () => number): MixItem {
       const g = young ? MAP_GAMES[0] : pick(rng, MAP_GAMES)
       return { world, activityId: g.id, title: g.title, subtitle: 'India and the world', href: g.href }
     }
+    case 'phonics':
+      return young
+        ? { world, activityId: 'sounds', title: 'Letter sounds game', subtitle: 'Hear a sound, tap the letter', href: '/phonics/play/sounds' }
+        : { world, activityId: 'blend', title: 'Blend the sounds', subtitle: 'c-a-t makes cat!', href: '/phonics/play/blend' }
+    case 'maths':
+      return { world, activityId: 'path', anyInWorld: true, title: 'Next stop on the maths path', subtitle: young ? 'Counting and adding' : 'Sums and times tables', href: '/maths' }
+    case 'stories': {
+      const st = pick(rng, STORY_TITLES)
+      return { world, activityId: `story:${st.id}`, title: st.title, subtitle: 'A story read aloud', href: `/stories/read/${st.id}` }
+    }
+    case 'studio':
+      return { world, activityId: 'draw', title: 'Draw a picture', subtitle: 'Colours and stamps, saved for you', href: '/studio' }
+    case 'culture':
+      return { world, activityId: 'quiz', title: 'Festival quiz', subtitle: 'Which festival is it?', href: '/culture/play/festivals' }
+    case 'feelings':
+      return { world, activityId: 'checkin', title: 'How do you feel today?', subtitle: 'Pick a face and talk to Kili', href: '/feelings' }
   }
 }
+
+export const LEARN_FIRST: WorldId[] = ['words', 'garden', 'phonics', 'maths', 'money']
 
 /** Four activities from four different worlds that suit the age band, in a seeded order. */
 export function dailyMix(ctx: MixContext, size = 4): MixItem[] {
@@ -111,7 +141,7 @@ export function dailyMix(ctx: MixContext, size = 4): MixItem[] {
     ;[order[i], order[j]] = [order[j], order[i]]
   }
   // Always one learning world first, so the mix is not all games.
-  const learnFirst = order.findIndex((w) => w === 'words' || w === 'garden' || w === 'money')
+  const learnFirst = order.findIndex((w) => LEARN_FIRST.includes(w))
   if (learnFirst > 0) order.unshift(...order.splice(learnFirst, 1))
   return order.slice(0, size).map((w) => itemFor(w, ctx, rng))
 }

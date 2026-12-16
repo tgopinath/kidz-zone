@@ -16,8 +16,8 @@
  * (--color-primary family) on its wrapper (.w-<id>, see the bottom of this file).
  */
 @theme {
-  --font-display: Lato, "Noto Sans Tamil", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: Lato, "Noto Sans Tamil", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Lato, "Noto Sans Tamil", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: Lato, "Noto Sans Tamil", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-reader: Andika, Lato, system-ui, sans-serif;
 
   --color-brand: #2e3a8c;
@@ -64,7 +64,7 @@
   --color-lilac-300: #c3b9e6;
 
   /* extra colour names used by the worlds, toned */
-  --font-body: Lato, "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-body: Lato, "Noto Sans Tamil", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
   --color-candy: #d6457c;
   --color-sky: #3aa6d0;
   --color-sun: #f2c230;

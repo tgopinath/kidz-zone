@@ -15,6 +15,13 @@ export const SYNC_KEYS: { key: string; world: WorldId | null; prefix?: boolean }
   { key: 'puzzle-quest/v1', world: 'puzzles' },
   { key: 'braingym:v1', world: 'brain' },
   { key: 'imx-progress-v1', world: 'maps' },
+  { key: 'kz-phonics:v1', world: 'phonics' },
+  { key: 'kz-maths:v1', world: 'maths' },
+  { key: 'kz-stories:v1', world: 'stories' },
+  { key: 'kz-studio:v1', world: 'studio' },
+  { key: 'kz-culture:v1', world: 'culture' },
+  { key: 'kz-feelings:v1', world: 'feelings' },
+  { key: 'kz-brainweek:v1', world: 'brain' },
 ]
 
 export const isSynced = (k: string) => SYNC_KEYS.some((s) => (s.prefix ? k.startsWith(s.key) : k === s.key))

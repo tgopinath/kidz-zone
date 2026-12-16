@@ -1,5 +1,6 @@
 "use client";
 
+import { ParentLink } from "../../../../../shell/ParentLink";
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
 import { Building2, Cloud, Coins, Landmark, Languages, Mountain, PawPrint, Sparkles, Stamp, Users } from "lucide-react";
@@ -165,9 +166,9 @@ export default function CountryExplorer({ id }: { id: string }) {
       <p className="text-xs text-ink-soft">
         Sources: Natural Earth, mledoze/countries (ODbL), Wikipedia & Wikimedia Commons.{" "}
         {mediaFor(places[0]?.id ?? "")?.article && (
-          <a className="underline" href={mediaFor(places[0].id)!.article} target="_blank" rel="noreferrer">
+          <ParentLink className="underline" href={mediaFor(places[0].id)!.article}>
             Read more on Wikipedia
-          </a>
+          </ParentLink>
         )}
       </p>
     </div>

@@ -5,7 +5,8 @@ export type Route =
   | { name: 'home' }
   | { name: 'games' }
   | { name: 'category'; id: string }
-  | { name: 'play'; id: string; level?: number; daily?: boolean }
+  | { name: 'play'; id: string; level?: number; daily?: boolean; week?: boolean }
+  | { name: 'challenge' }
   | { name: 'stats' }
   | { name: 'rewards' }
   | { name: 'profile' }
@@ -20,7 +21,9 @@ export function parse(hash: string): Route {
     case 'games':
       return parts[1] ? { name: 'category', id: parts[1] } : { name: 'games' }
     case 'play':
-      return { name: 'play', id: parts[1] ?? '', level: q.get('level') ? Number(q.get('level')) : undefined, daily: q.get('daily') === '1' }
+      return { name: 'play', id: parts[1] ?? '', level: q.get('level') ? Number(q.get('level')) : undefined, daily: q.get('daily') === '1', week: q.get('week') === '1' }
+    case 'challenge':
+      return { name: 'challenge' }
     case 'stats':
       return { name: 'stats' }
     case 'rewards':
@@ -46,6 +49,7 @@ export function href(r: Route): string {
       const q = new URLSearchParams()
       if (r.level) q.set('level', String(r.level))
       if (r.daily) q.set('daily', '1')
+      if (r.week) q.set('week', '1')
       const s = q.toString()
       return `#/brain/play/${r.id}${s ? `?${s}` : ''}`
     }

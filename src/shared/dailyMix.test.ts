@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BRAIN_GAMES, dailyMix, seeded, WORD_CATEGORIES } from './dailyMix'
+import { BRAIN_GAMES, dailyMix, LEARN_FIRST, seeded, WORD_CATEGORIES } from './dailyMix'
 import { WORLDS } from './worlds'
 
 const ctx = { day: '2026-11-19', name: 'Asha', ageBand: '7-9' as const, gardenNext: 5 }
@@ -19,7 +19,7 @@ describe("today's mix", () => {
       const mix = dailyMix({ ...ctx, day })
       expect(mix).toHaveLength(4)
       expect(new Set(mix.map((m) => m.world)).size).toBe(4)
-      expect(['words', 'garden', 'money']).toContain(mix[0].world)
+      expect(LEARN_FIRST).toContain(mix[0].world)
     }
   })
 

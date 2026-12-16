@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom'
 import { art3dUrl } from './art'
 import { cue } from './feedback'
 import type { RoundPhase } from './roundFlow'
+import { Kili } from '../shell/Kili'
 
 /* ---------- 3D picture ---------- */
 
@@ -60,9 +61,10 @@ export type CardState = 'idle' | 'selected' | 'right' | 'wrong' | 'dim'
  * A picture card: the picture fills ~80% of the card, the label sits under it, the whole card is the button.
  * `emoji` draws the 3D picture; or pass your own picture as `picture` (a photo, a note, a shape).
  */
-export function SelectionCard({ emoji, picture, label, hideLabel = false, state = 'idle', onClick, disabled, ariaLabel, className = '', style }: { emoji?: string; picture?: ReactNode; label?: ReactNode; hideLabel?: boolean; state?: CardState; onClick?: () => void; disabled?: boolean; ariaLabel?: string; className?: string; style?: CSSProperties }) {
+export function SelectionCard({ emoji, picture, label, hideLabel = false, state = 'idle', onClick, disabled, ariaLabel, className = '', style, data }: { emoji?: string; picture?: ReactNode; label?: ReactNode; hideLabel?: boolean; state?: CardState; onClick?: () => void; disabled?: boolean; ariaLabel?: string; className?: string; style?: CSSProperties; /** extra data-* attributes (test mode's answer mark) */ data?: Record<string, string> }) {
   return (
     <button
+      {...data}
       type="button"
       className={`kz-sel kz-sel-${state} ${className}`}
       onPointerDown={() => !disabled && cue('select')}
@@ -144,7 +146,11 @@ export function GameComplete({ stars = 3, title = 'You did it!', detail, onRepla
   }, [])
   return (
     <section className="kz-complete" aria-labelledby="kz-complete-title" data-kz-complete>
-      <Art3D emoji="🏆" className="kz-complete-art" />
+      <div className="kz-complete-hero">
+        <Art3D emoji="🏆" className="kz-complete-art" />
+        {/* Kili, KidZone's guide, cheers at the end of every game in every world */}
+        <Kili mood="cheer" className="kz-complete-kili kili-hop" />
+      </div>
       <h2 id="kz-complete-title" className="kz-complete-title">{title}</h2>
       <div className="kz-complete-stars" role="img" aria-label={`${stars} of 3 stars`}>
         {[0, 1, 2].map((i) => (

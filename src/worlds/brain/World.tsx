@@ -10,6 +10,7 @@ import { Category, Games } from './screens/Games'
 import { Home } from './screens/Home'
 import { Rewards } from './screens/Rewards'
 import { Stats } from './screens/Stats'
+import { WeeklyChallenge } from './screens/WeeklyChallenge'
 import { AppProvider, useApp } from './store/AppContext'
 import type { AgeGroup } from './types'
 
@@ -50,12 +51,15 @@ function Screens() {
     case 'play': {
       const game = gameById(route.id)
       screen = game ? (
-        <GameShell key={`${route.id}-${route.level}-${route.daily}`} game={game} initialLevel={route.level} daily={!!route.daily} />
+        <GameShell key={`${route.id}-${route.level}-${route.daily}-${route.week}`} game={game} initialLevel={route.level} daily={!!route.daily} week={!!route.week} />
       ) : (
         <Empty icon="?" title="Game not found" body="That game doesn’t exist." action={<a className="bbtn-primary" href={href({ name: 'games' })}>Browse games</a>} />
       )
       break
     }
+    case 'challenge':
+      screen = <WeeklyChallenge />
+      break
     case 'stats':
       screen = <Stats />
       break
@@ -72,6 +76,7 @@ function Screens() {
       tabs={playing ? undefined : [
         { to: '/brain', label: 'Today', end: true },
         { to: '/brain/games', label: 'Games' },
+        { to: '/brain/challenge', label: 'Weekly challenge' },
         { to: '/brain/stats', label: 'Progress' },
         { to: '/brain/rewards', label: 'Rewards' },
       ]}

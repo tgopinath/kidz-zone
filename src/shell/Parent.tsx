@@ -102,8 +102,14 @@ function Reset() {
       garden: ['word-garden-v2'],
       money: ['money-master:stars', 'money-master:level'],
       puzzles: ['puzzle-quest/v1'],
-      brain: ['braingym:v1'],
+      brain: ['braingym:v1', 'kz-brainweek:v1'],
       maps: ['imx-progress-v1'],
+      phonics: ['kz-phonics:v1'],
+      maths: ['kz-maths:v1'],
+      stories: ['kz-stories:v1'],
+      studio: ['kz-studio:v1'], // saved drawings stay; they can be deleted one by one in the Studio
+      culture: ['kz-culture:v1'],
+      feelings: ['kz-feelings:v1'],
     }
     const worlds = what === 'all' ? WORLD_IDS : [what]
     for (const w of worlds) {

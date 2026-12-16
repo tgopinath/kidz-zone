@@ -1,4 +1,4 @@
-import { BookA, Brain, IndianRupee, Map as MapIcon, Puzzle, Sprout, Star, type LucideIcon } from 'lucide-react'
+import { AudioLines, BookA, BookOpen, Brain, Calculator, IndianRupee, Map as MapIcon, Palette, PartyPopper, Puzzle, Smile, Sprout, Star, type LucideIcon } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { WorldId } from '../shared/store'
@@ -12,6 +12,12 @@ export const WORLD_ICON: Record<WorldId, LucideIcon> = {
   puzzles: Puzzle,
   brain: Brain,
   maps: MapIcon,
+  phonics: AudioLines,
+  maths: Calculator,
+  stories: BookOpen,
+  studio: Palette,
+  culture: PartyPopper,
+  feelings: Smile,
 }
 
 export function WorldIcon({ world, size = 22, tile = false }: { world: WorldId; size?: number; tile?: boolean }) {

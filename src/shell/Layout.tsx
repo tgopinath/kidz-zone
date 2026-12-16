@@ -5,6 +5,7 @@ import { isImmersive, syncNative, tabOf, type TabId } from '../shared/native'
 import { hush } from '../shared/speech'
 import { useShared, type WorldId } from '../shared/store'
 import { GROUPS, WORLDS } from '../shared/worlds'
+import { currentT, groupName, useT, worldName, type Key, type T } from '../shared/i18n'
 import { Avatar } from './ui'
 
 const NAV: { id: TabId; label: string; to: string; icon: typeof HomeIcon }[] = [
@@ -16,20 +17,22 @@ const NAV: { id: TabId; label: string; to: string; icon: typeof HomeIcon }[] = [
 ]
 
 /** Title and Back target for a path (native bars, document title). */
-export function screenFor(path: string): { title: string; back: { href: string; label: string } | null } {
+export function screenFor(path: string, t: T = currentT()): { title: string; back: { href: string; label: string } | null } {
   const seg = path.split('/')[1] ?? ''
   const world = WORLDS.find((w) => w.href === `/${seg}`)
   if (world) {
     const group = GROUPS.find((g) => g.id === world.group)!
     const deep = path.replace(/\/$/, '') !== world.href
-    return { title: world.name, back: deep ? { href: world.href, label: world.name } : { href: group.href, label: group.name } }
+    const wn = worldName(t, world.id)
+    return { title: wn, back: deep ? { href: world.href, label: wn } : { href: group.href, label: groupName(t, group.id) } }
   }
   const group = GROUPS.find((g) => g.href === `/${seg}`)
-  if (group) return { title: group.name, back: null }
-  if (seg === 'progress') return { title: 'Progress', back: null }
-  if (seg === 'settings') return { title: 'Settings', back: { href: '/progress', label: 'Progress' } }
-  if (seg === 'players') return { title: 'Players', back: { href: '/progress', label: 'Progress' } }
-  if (seg === 'parent') return { title: 'Grown-ups', back: { href: '/progress', label: 'Progress' } }
+  if (group) return { title: groupName(t, group.id), back: null }
+  const prog = t('nav.progress')
+  if (seg === 'progress') return { title: prog, back: null }
+  if (seg === 'settings') return { title: t('nav.settings'), back: { href: '/progress', label: prog } }
+  if (seg === 'players') return { title: 'Players', back: { href: '/progress', label: prog } }
+  if (seg === 'parent') return { title: 'Grown-ups', back: { href: '/progress', label: prog } }
   return { title: 'KidZone', back: null }
 }
 
@@ -92,14 +95,19 @@ export function Layout({ children }: { children: ReactNode }) {
   const tab = tabOf(pathname)
   const immersive = isImmersive(pathname)
   const world = worldOfPath(pathname)
+  const t = useT()
 
   useEffect(() => {
-    const sc = screenFor(pathname)
+    const sc = screenFor(pathname, t)
     document.title = sc.title === 'KidZone' ? 'KidZone' : `${sc.title} · KidZone`
     syncNative({ path: pathname, ...sc })
     hush()
     window.scrollTo({ top: 0 })
-  }, [pathname])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, t.lang])
+  useEffect(() => {
+    document.documentElement.lang = t.lang
+  }, [t.lang])
 
   return (
     <div className="min-h-dvh" data-world={world ?? undefined}>
@@ -117,12 +125,12 @@ export function Layout({ children }: { children: ReactNode }) {
                 aria-current={tab === n.id ? 'page' : undefined}
                 className={`flex min-h-16 items-center gap-2 rounded-2xl px-4 text-lg font-bold transition ${tab === n.id ? 'bg-brand-soft text-brand' : 'text-ink-soft hover:text-ink'}`}
               >
-                <n.icon size={22} aria-hidden /> {n.label}
+                <n.icon size={22} aria-hidden /> {t(`nav.${n.id}` as Key)}
               </Link>
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <Link to="/settings" className="grid size-16 place-items-center rounded-2xl border border-line bg-white hover:border-ink/30" aria-label="Settings">
+            <Link to="/settings" className="grid size-16 place-items-center rounded-2xl border border-line bg-white hover:border-ink/30" aria-label={t('nav.settings')}>
               <Settings size={20} aria-hidden />
             </Link>
             <Link to="/progress" className="flex min-h-16 items-center gap-2 rounded-full border border-line bg-white py-1 pr-3 pl-2 hover:border-ink/30" aria-label={`${s.profile!.name}: my progress`}>
@@ -145,12 +153,12 @@ export function Layout({ children }: { children: ReactNode }) {
                 <NavLink
                   to={n.to}
                   aria-current={tab === n.id ? 'page' : undefined}
-                  className={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-[13px] font-bold ${tab === n.id ? 'text-brand' : 'text-ink-soft'}`}
+                  className={`flex min-h-16 min-w-0 flex-col items-center justify-center gap-0.5 text-center text-[13px] leading-tight font-bold ${tab === n.id ? 'text-brand' : 'text-ink-soft'}`}
                 >
                   <span className={`grid h-8 w-16 place-items-center rounded-full ${tab === n.id ? 'bg-brand-soft' : ''}`}>
                     <n.icon size={24} aria-hidden />
                   </span>
-                  {n.label}
+                  <span className="max-w-full truncate px-0.5">{t(`nav.${n.id}` as Key)}</span>
                 </NavLink>
               </li>
             ))}

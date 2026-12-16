@@ -1,6 +1,6 @@
 # KidZone architecture
 
-KidZone brings six children's apps into one Vite + React 19 + TypeScript app: Word Wonders, Word Garden,
+KidZone brings six children's apps, plus six worlds of its own, into one Vite + React 19 + TypeScript app: Word Wonders, Word Garden,
 Puzzle Quest, Brain Gym, Map Explorer and Money Master. Each became a
 **world**: its code was copied in (the source folders were not changed), mounted under one router, and given
 the same type, palette, frame and settings. A thin shared layer owns the child profile, settings, progress
@@ -55,6 +55,29 @@ flowchart TD
 Every world is lazy-loaded (`React.lazy`), so Home ships about 100 kB of JavaScript and each world's code loads
 only when it opens. Groups: Learn (Words, Word Garden), Play (Puzzles, Brain Gym), Explore (Maps, Money): two
 worlds each, so Home shows three columns of two on wide screens and two-across rows on phones.
+
+## The newer worlds (December 2026)
+
+Six worlds were written for KidZone itself on the same patterns: a lazy route, the shared `WorldFrame`, the play
+kit, `record()` into the shared progress, and a small save per world (`src/worlds/kit/storage.ts`, keys
+`kz-phonics:v1`, `kz-maths:v1`, `kz-stories:v1`, `kz-studio:v1`, `kz-culture:v1`, `kz-feelings:v1`,
+`kz-brainweek:v1`, all in `SYNC_KEYS` so a family account keeps them and switching player stashes them).
+
+| World | Code | Notes |
+|---|---|---|
+| Phonics | `src/worlds/phonics` | Letter sounds spelled for a speech voice; quizzes on `kit/QuizGame.tsx`; tracing on `kit/Tracer.tsx` (covers ≥ 50% of the pale letter → 1–3 stars). |
+| Maths | `src/worlds/maths` | `levels.ts` generates eight questions per stop (seeded, unit-tested); a stop opens after a star on the one before (or by age band). |
+| Stories | `src/worlds/stories` | Pages are a backdrop plus pictures (`Scene.tsx`); read-along highlight from `speechSynthesis` word boundaries, or an estimate where the voice sends none (native TTS). |
+| Studio | `src/worlds/studio` | Canvas drawing saved as small JPEGs under `kz-drawings:<child id>` (on the device only, not in the account copy); Web Audio xylophone and drums. |
+| Festivals | `src/worlds/culture` | Festival and national-symbol cards with one fact each; quizzes on `QuizGame`. |
+| Feel Good | `src/worlds/feelings` | Mood per day, habits per day, movement breaks; each kind reports once a day. |
+
+Brain Gym gained a weekly brain challenge (`src/worlds/brain/lib/weekly.ts`, `screens/WeeklyChallenge.tsx`): five
+games per week and age band at a fixed level; the brain score is the sum of the best scores this week. It is a game
+event, not an intelligence test, and says so.
+
+`src/shared/i18n.ts` holds the shell's strings in English, Tamil and Hindi (`useT()`); `say()` picks a Tamil or
+Hindi voice from the text's script. Home shows four worlds per group (three columns of four on wide screens).
 
 ## Shared profile and progress
 

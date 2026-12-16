@@ -39,6 +39,31 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   speechSynthesis.addEventListener?.('voiceschanged', pickVoice)
 }
 
+/** The language to read a text in, from its script: Tamil and Devanagari (Hindi) text gets its own voice. */
+export function scriptLang(text: string): string | undefined {
+  if (/[\u0B80-\u0BFF]/.test(text)) return 'ta-IN'
+  if (/[\u0900-\u097F]/.test(text)) return 'hi-IN'
+  return undefined
+}
+
+/** A device voice for a language (e.g. ta-IN), or null when the device has none. */
+export function voiceFor(lang: string): SpeechSynthesisVoice | null {
+  try {
+    const v = speechSynthesis.getVoices()
+    const base = lang.split('-')[0]
+    return v.find((x) => x.lang.replace('_', '-') === lang) ?? v.find((x) => x.lang.toLowerCase().startsWith(base)) ?? null
+  } catch {
+    return null
+  }
+}
+
+/** True when the device can read this language aloud (always assumed in the phone apps' native engines). */
+export function canSpeak(lang: string): boolean {
+  if (isNativeApp) return true
+  if (lang.startsWith('en')) return true
+  return !!voiceFor(lang)
+}
+
 export interface SayOptions {
   lang?: string
   rate?: number
@@ -55,8 +80,9 @@ export async function speakNative(text: string, opts: SayOptions = {}) {
   }
 }
 
-export function say(text: string, opts: SayOptions = {}): Promise<void> {
+export function say(text: string, optsIn: SayOptions = {}): Promise<void> {
   if (!text) return Promise.resolve()
+  const opts = { ...optsIn, lang: optsIn.lang ?? scriptLang(text) }
   if (isNativeApp) return speakNative(text, opts)
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return Promise.resolve()
   return new Promise((resolve) => {
@@ -65,6 +91,10 @@ export function say(text: string, opts: SayOptions = {}): Promise<void> {
       const u = new SpeechSynthesisUtterance(text)
       u.lang = opts.lang ?? 'en-IN'
       if (voice && !opts.lang) u.voice = voice
+      else if (opts.lang && !opts.lang.startsWith('en')) {
+        const v = voiceFor(opts.lang)
+        if (v) u.voice = v
+      }
       u.rate = opts.rate ?? voiceRate()
       u.pitch = opts.pitch ?? 1.05
       u.onend = () => resolve()

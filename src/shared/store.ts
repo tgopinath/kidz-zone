@@ -1,16 +1,18 @@
 /**
- * KidZone shared layer: one child profile, one settings object and one progress summary for all six worlds.
+ * KidZone shared layer: one child profile, one settings object and one progress summary for all twelve worlds.
  * Each world keeps its own detailed store (under its original localStorage key, so data from the original app is
  * picked up when it lives on the same origin) and reports finished activities here through `record()`.
  * Plain TypeScript + a tiny listener set, read in React through `useShared()` (useSyncExternalStore).
  */
 import { useSyncExternalStore } from 'react'
 
-export const WORLD_IDS = ['words', 'garden', 'puzzles', 'brain', 'maps', 'money'] as const
+export const WORLD_IDS = ['words', 'garden', 'phonics', 'maths', 'puzzles', 'brain', 'stories', 'studio', 'maps', 'money', 'culture', 'feelings'] as const
 export type WorldId = (typeof WORLD_IDS)[number]
 export type AgeBand = '4-6' | '7-9' | '10-12'
 export type VoiceSpeed = 'slow' | 'normal' | 'fast'
 export type TextSize = 'normal' | 'large' | 'larger'
+/** language of the main screens (Home, Learn/Play/Explore, Progress, Settings); the worlds' own content stays as written */
+export type Lang = 'en' | 'ta' | 'hi'
 
 export interface ChildProfile {
   name: string
@@ -25,6 +27,7 @@ export interface Settings {
   voice: VoiceSpeed
   textSize: TextSize
   reducedMotion: boolean
+  lang: Lang
 }
 
 export interface Activity {
@@ -73,7 +76,7 @@ export interface SharedState {
 export const STORAGE_KEY = 'kidzzone:v1'
 export const LOG_LIMIT = 2000
 
-export const DEFAULT_SETTINGS: Settings = { sound: true, voice: 'normal', textSize: 'normal', reducedMotion: false }
+export const DEFAULT_SETTINGS: Settings = { sound: true, voice: 'normal', textSize: 'normal', reducedMotion: false, lang: 'en' }
 
 export const emptyWorld = (): WorldProgress => ({ stars: 0, xp: 0, plays: 0, level: 0, levelLabel: '', lastAt: 0 })
 

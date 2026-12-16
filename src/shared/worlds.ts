@@ -21,17 +21,39 @@ export interface WorldMeta {
 export const WORLDS: WorldMeta[] = [
   { id: 'words', name: 'Words', group: 'learn', source: 'Word Wonders', tagline: '314 words that move, speak and play', skill: 'Vocabulary, listening, spaced revision', href: '/words', accent: '#9A2F80', soft: '#FBEAF6', ages: ['4-6', '7-9', '10-12'] },
   { id: 'garden', name: 'Word Garden', group: 'learn', source: 'Word Garden', tagline: '40 levels from first words to rhymes', skill: 'Early reading, phonics, spelling', href: '/garden', accent: '#157A48', soft: '#E3F3EA', ages: ['4-6', '7-9'] },
+  { id: 'phonics', name: 'Phonics', group: 'learn', source: 'KidZone', tagline: 'Letter sounds, blending, tracing and Tamil letters', skill: 'Letter sounds, blending CVC words, handwriting, Tamil uyir ezhuthu', href: '/phonics', accent: '#B42318', soft: '#FDECEA', ages: ['4-6', '7-9'] },
+  { id: 'maths', name: 'Maths', group: 'learn', source: 'KidZone', tagline: 'A path from counting to times tables', skill: 'Counting, adding, taking away, times tables', href: '/maths', accent: '#7A5C00', soft: '#FBF3DC', ages: ['4-6', '7-9', '10-12'] },
   { id: 'puzzles', name: 'Puzzles', group: 'play', source: 'Puzzle Quest', tagline: 'Eight puzzle types that adapt to the child', skill: 'Reasoning, shapes, numbers, mazes', href: '/puzzles', accent: '#0E66A3', soft: '#E4F1FA', ages: ['4-6', '7-9', '10-12'] },
-  { id: 'brain', name: 'Brain Gym', group: 'play', source: 'Brain Gym', tagline: '37 mini-games in 8 training zones', skill: 'Memory, focus, logic, speed', href: '/brain', accent: '#6236C9', soft: '#EFEAFC', ages: ['7-9', '10-12'] },
+  { id: 'brain', name: 'Brain Gym', group: 'play', source: 'Brain Gym', tagline: '37 mini-games and a weekly brain challenge', skill: 'Memory, focus, logic, speed', href: '/brain', accent: '#6236C9', soft: '#EFEAFC', ages: ['7-9', '10-12'] },
+  { id: 'stories', name: 'Stories', group: 'play', source: 'KidZone', tagline: 'Picture stories and rhymes read aloud', skill: 'Listening, reading along, Indian folk tales, rhymes', href: '/stories', accent: '#3446B5', soft: '#E8EBFA', ages: ['4-6', '7-9', '10-12'] },
+  { id: 'studio', name: 'Studio', group: 'play', source: 'KidZone', tagline: 'Draw with colours and stamps, play a xylophone and drums', skill: 'Drawing, colour, rhythm and melody', href: '/studio', accent: '#4F6B00', soft: '#EEF4DC', ages: ['4-6', '7-9', '10-12'] },
   { id: 'maps', name: 'Maps', group: 'explore', source: 'Map Explorer', tagline: 'India’s states and districts, and the whole world', skill: 'Geography, places, cultures', href: '/maps', accent: '#0A7470', soft: '#E1F3F2', ages: ['7-9', '10-12'] },
   { id: 'money', name: 'Money', group: 'explore', source: 'Money Master', tagline: 'Real rupee notes and coins, true to size', skill: 'Counting money, making amounts', href: '/money', accent: '#A84A0B', soft: '#FDEEE2', ages: ['4-6', '7-9', '10-12'] },
+  { id: 'culture', name: 'Festivals', group: 'explore', source: 'KidZone', tagline: 'India’s festivals and national symbols', skill: 'Indian festivals, traditions and symbols', href: '/culture', accent: '#A3155F', soft: '#FBE7F1', ages: ['4-6', '7-9', '10-12'] },
+  { id: 'feelings', name: 'Feel Good', group: 'explore', source: 'KidZone', tagline: 'How I feel, my habits and movement breaks', skill: 'Naming feelings, daily habits, moving', href: '/feelings', accent: '#00748C', soft: '#E0F3F7', ages: ['4-6', '7-9', '10-12'] },
 ]
 
 export const GROUPS: { id: GroupId; name: string; href: string; blurb: string }[] = [
-  { id: 'learn', name: 'Learn', href: '/learn', blurb: 'Words and reading' },
-  { id: 'play', name: 'Play', href: '/play', blurb: 'Puzzles and brain games' },
-  { id: 'explore', name: 'Explore', href: '/explore', blurb: 'Maps and real money' },
+  { id: 'learn', name: 'Learn', href: '/learn', blurb: 'Words, reading, phonics and maths' },
+  { id: 'play', name: 'Play', href: '/play', blurb: 'Puzzles, brain games, stories and art' },
+  { id: 'explore', name: 'Explore', href: '/explore', blurb: 'Maps, money, festivals and me' },
 ]
+
+/** Kili the parrot, KidZone's guide: one friendly line per world (read aloud when the child taps Kili). */
+export const GUIDE: Record<WorldId, string> = {
+  words: 'Tap a picture to hear its word, then play Find the Object!',
+  garden: 'Grow your garden one level at a time. Read the word and pick the picture.',
+  phonics: 'Every letter makes a sound. Listen, blend the sounds into words, then trace the letters.',
+  maths: 'Follow the path! Each stop is a little harder. Win a star to open the next one.',
+  puzzles: 'Pick a puzzle. They get harder as you get better.',
+  brain: 'Play a quick brain game, or try this week’s brain challenge for a big score.',
+  stories: 'Pick a story and tap Read to me. Watch the words light up as I read.',
+  studio: 'Draw with colours and stamps, or play the xylophone and drums.',
+  maps: 'Tap a state to visit it, or spin the globe to see the world.',
+  money: 'Drag notes and coins to make the amount.',
+  culture: 'India has so many festivals! Tap a card to hear about it.',
+  feelings: 'How do you feel today? Tell me, then tick your habits and have a movement break.',
+}
 
 export const worldMeta = (id: WorldId) => WORLDS.find((w) => w.id === id)!
 export const worldsIn = (g: GroupId) => WORLDS.filter((w) => w.group === g)

@@ -35,6 +35,14 @@ const GAMES = [
   { world: 'garden', id: 'level-1', route: '/garden', start: ['Play level'], kind: 'rounds', done: '.w-garden .result' },
   { world: 'puzzles', id: 'adaptive', route: '/puzzles', start: ['Start here', 'Continue playing', 'Play'], kind: 'endless' },
   { world: 'money', id: 'challenges', route: '/money', start: ['Challenge Mode'], kind: 'endless' },
+  // newer worlds: the games start straight away (no Start button); tracing is finished through __kzAnswer
+  { world: 'phonics', id: 'sounds', route: '/phonics/play/sounds', kind: 'rounds' },
+  { world: 'phonics', id: 'blend', route: '/phonics/play/blend', kind: 'rounds' },
+  { world: 'phonics', id: 'tamil', route: '/phonics/play/tamil', kind: 'rounds' },
+  { world: 'maths', id: 'stop-1', route: '/maths/play/1', kind: 'rounds' },
+  { world: 'maths', id: 'stop-12', route: '/maths/play/12', kind: 'rounds' },
+  { world: 'culture', id: 'festivals', route: '/culture/play/festivals', kind: 'rounds' },
+  { world: 'culture', id: 'symbols', route: '/culture/play/symbols', kind: 'rounds' },
 ].filter((g) => (!opt('only') || opt('only').split(',').includes(g.world)) && (!opt('games') || opt('games').split(',').includes(g.id)));
 
 const profile = { name: 'Asha', ageBand: '7-9', avatar: 'teal', createdAt: Date.now() };

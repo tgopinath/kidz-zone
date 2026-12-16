@@ -149,6 +149,8 @@ html.reduce-motion #main :where(button, [role="button"], a[href][class]):active 
   animation: kz-pop 0.5s cubic-bezier(0.34, 1.5, 0.64, 1) both;
 }
 .kz-complete-art { width: clamp(120px, 28vmin, 260px); height: clamp(120px, 28vmin, 260px); animation: kz-float 3s ease-in-out infinite; }
+.kz-complete-hero { display: flex; align-items: flex-end; justify-content: center; gap: clamp(4px, 2vmin, 20px); }
+.kz-complete-kili { width: clamp(80px, 17vmin, 160px) !important; height: clamp(80px, 17vmin, 160px) !important; }
 .kz-complete-title { margin: 0; font: 900 clamp(2.2rem, 7vmin, 4.6rem)/1.05 var(--font-display, Lato, sans-serif); color: #1f2433; }
 .kz-complete-stars { display: flex; gap: clamp(6px, 1.4vmin, 16px); }
 .kz-cstar { display: grid; place-items: center; width: clamp(56px, 11vmin, 110px); height: clamp(56px, 11vmin, 110px); color: #dedbd2; }
@@ -185,3 +187,11 @@ html.reduce-motion :is(.kz-cheer, .kz-try, .kz-complete, .kz-complete-art, .kz-c
 @media (orientation: portrait) and (max-width: 600px) { .kz-grid[data-count="6"] { --kz-cols: 2 !important; --kz-rows: 3 !important; } .kz-grid[data-count="5"], .kz-grid[data-count="3"] { --kz-cols: 3 !important; } }
 /* phones and small tablets: while a game runs the world bar (with Back) is enough; the app header steps aside */
 @media (max-width: 900px), (max-height: 700px) { header.kz-playing { display: none; } }
+
+/* Studio xylophone: bars stand side by side on wide screens and lie stacked (each a full-width 64 px+ bar) on phones */
+.kz-xylo { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; }
+.kz-xbar { display: flex; align-items: center; justify-content: flex-end; width: var(--w); min-height: 64px; padding: 0 1rem; border: 0; }
+@media (min-width: 640px) {
+  .kz-xylo { flex-direction: row; align-items: center; height: min(50dvh, 340px); gap: 1.2%; padding: 2%; }
+  .kz-xbar { flex: 1 1 0; width: auto; height: var(--h); align-items: flex-end; justify-content: center; padding: 0 0 0.75rem; }
+}

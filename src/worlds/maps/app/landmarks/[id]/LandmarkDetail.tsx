@@ -1,5 +1,6 @@
 "use client";
 
+import { ParentLink } from "../../../../../shell/ParentLink";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Calendar, Compass, Globe2, Landmark as LandmarkIcon, Lock, MapPin, Satellite, Sparkles } from "lucide-react";
@@ -79,9 +80,9 @@ export default function LandmarkDetail({ id }: { id: string }) {
               </p>
             ))}
             {m?.article && (
-              <a href={m.article} target="_blank" rel="noreferrer" className="inline-block pt-1 text-sm font-bold text-primary underline">
+              <ParentLink href={m.article} className="inline-block pt-1 text-sm font-bold text-primary underline">
                 Read more on Wikipedia
-              </a>
+              </ParentLink>
             )}
           </Card>
         </div>

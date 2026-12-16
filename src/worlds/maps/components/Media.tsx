@@ -1,5 +1,6 @@
 "use client";
 
+import { ParentLink } from "../../../shell/ParentLink";
 import { useState } from "react";
 import { ImageOff } from "lucide-react";
 import { flagUrl, mediaFor } from "@/lib/explorer";
@@ -35,9 +36,9 @@ export function Photo({ id, alt, className = "", ratio = "aspect-[4/3]", credit 
       {credit && m?.credit && state !== "error" && (
         <figcaption className="mt-1 truncate text-[11px] text-ink-soft">
           Photo:{" "}
-          <a href={m.credit.page} target="_blank" rel="noreferrer" className="underline" data-small-ok>
+          <ParentLink href={m.credit.page} className="underline" data-small-ok>
             {m.credit.artist}
-          </a>{" "}
+          </ParentLink>{" "}
           · {m.credit.license} · Wikimedia Commons
         </figcaption>
       )}

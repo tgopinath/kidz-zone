@@ -21,6 +21,12 @@ const MoneyWorld = lazy(() => import('./worlds/money/World'))
 const PuzzlesWorld = lazy(() => import('./worlds/puzzles/World'))
 const BrainWorld = lazy(() => import('./worlds/brain/World'))
 const MapsWorld = lazy(() => import('./worlds/maps/World'))
+const PhonicsWorld = lazy(() => import('./worlds/phonics/World'))
+const MathsWorld = lazy(() => import('./worlds/maths/World'))
+const StoriesWorld = lazy(() => import('./worlds/stories/World'))
+const StudioWorld = lazy(() => import('./worlds/studio/World'))
+const CultureWorld = lazy(() => import('./worlds/culture/World'))
+const FeelingsWorld = lazy(() => import('./worlds/feelings/World'))
 const ParentArea = lazy(() => import('./shell/Parent'))
 
 function Screens() {
@@ -69,6 +75,12 @@ function Screens() {
             <Route path="/puzzles/*" element={<PuzzlesWorld />} />
             <Route path="/brain/*" element={<BrainWorld />} />
             <Route path="/maps/*" element={<MapsWorld />} />
+            <Route path="/phonics/*" element={<PhonicsWorld />} />
+            <Route path="/maths/*" element={<MathsWorld />} />
+            <Route path="/stories/*" element={<StoriesWorld />} />
+            <Route path="/studio/*" element={<StudioWorld />} />
+            <Route path="/culture/*" element={<CultureWorld />} />
+            <Route path="/feelings/*" element={<FeelingsWorld />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

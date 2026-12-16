@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { WorldId } from '../shared/store'
 import { worldMeta } from '../shared/worlds'
+import { art3dUrl } from '../play/art'
 
 /**
  * Pictures for the shell (Home, Learn/Play/Explore, Today's mix): a small scene per world built from real artwork
@@ -11,11 +12,18 @@ export type ArtName =
   | 'apple' | 'book' | 'lion' | 'seedling' | 'sunflower' | 'bee' | 'puzzle' | 'die' | 'bulb' | 'brain' | 'trophy' | 'star'
   | 'globe' | 'elephant' | 'map' | 'fire' | 'wave' | 'sparkles' | 'party'
 
-export const artSrc = (name: ArtName) => `/shell/art/${name}.webp`
+export const artSrc = (name: ArtName | string) => (/^[a-z]+$/.test(name) ? `/shell/art/${name}.webp` : (art3dUrl(name) ?? ''))
 
 /** The main picture of each world, then two smaller ones beside it. */
-export const WORLD_ART: Record<WorldId, [ArtName, ArtName, ArtName] | null> = {
+export const WORLD_ART: Record<WorldId, [string, string, string] | null> = {
   words: ['apple', 'book', 'lion'],
+  // newer worlds use emoji: their Fluent Emoji 3D pictures from public/art3d
+  phonics: ['🔤', '✏️', '🐝'],
+  maths: ['🧮', '🔢', '➕'],
+  stories: ['📖', '🦉', '🌙'],
+  studio: ['🎨', '🥁', '🎹'],
+  culture: ['🎉', '🪁', '🌾'],
+  feelings: ['😊', '🪥', '💧'],
   garden: ['seedling', 'sunflower', 'bee'],
   money: null, // real notes and coins, drawn below
   puzzles: ['puzzle', 'die', 'bulb'],
@@ -24,7 +32,7 @@ export const WORLD_ART: Record<WorldId, [ArtName, ArtName, ArtName] | null> = {
 }
 
 /** motion: motion-kit effects for the picture, e.g. "pop" (springy entrance) or "float" (gentle bob). */
-export function Art({ name, size, className = '', style, motion }: { name: ArtName; size: number; className?: string; style?: CSSProperties; motion?: string }) {
+export function Art({ name, size, className = '', style, motion }: { name: ArtName | string; size: number; className?: string; style?: CSSProperties; motion?: string }) {
   return <img src={artSrc(name)} alt="" width={size} height={size} loading="lazy" decoding="async" draggable={false} data-mk={motion} className={`select-none ${className}`} style={{ width: size, height: size, ...style }} />
 }
 

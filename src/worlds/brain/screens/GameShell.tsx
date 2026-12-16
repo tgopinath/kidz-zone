@@ -33,11 +33,11 @@ import { exposeFinish } from '../../../play/testMode'
 type Phase = 'intro' | 'countdown' | 'playing' | 'result'
 const MAX_HINTS = 3
 
-export function GameShell({ game, initialLevel, daily }: { game: GameDef; initialLevel?: number; daily: boolean }) {
+export function GameShell({ game, initialLevel, daily, week = false }: { game: GameDef; initialLevel?: number; daily: boolean; /** played from the weekly brain challenge: its level is fixed */ week?: boolean }) {
   const { profile, progress } = useActive()
   const { recordResult } = useApp()
   const unlocked = progress.unlocked[game.id] ?? 1
-  const [level, setLevel] = useState(Math.min(initialLevel ?? unlocked, unlocked))
+  const [level, setLevel] = useState(week && initialLevel ? initialLevel : Math.min(initialLevel ?? unlocked, unlocked))
   const [phase, setPhase] = useState<Phase>('intro')
   const [session, setSession] = useState(0)
   const [outcome, setOutcome] = useState<RecordOutcome | null>(null)
@@ -72,6 +72,7 @@ export function GameShell({ game, initialLevel, daily }: { game: GameDef; initia
               <p className="font-bold text-white/80">
                 {cat.emoji} {cat.title}
                 {daily && <span className="bchip ml-2 bg-white/25 text-white">Daily challenge</span>}
+                {week && <span className="bchip ml-2 bg-white/25 text-white">Weekly brain challenge</span>}
               </p>
               <h1 className="mt-1 text-3xl font-bold sm:text-4xl">{game.title}</h1>
               <p className="mt-2 max-w-md text-lg text-white/90">{game.blurb}</p>
@@ -106,7 +107,7 @@ export function GameShell({ game, initialLevel, daily }: { game: GameDef; initia
                 </div>
                 <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label="Level">
                   {Array.from({ length: MAX_LEVEL }, (_, i) => i + 1).map((lv) => {
-                    const locked = lv > unlocked || (daily && lv !== level)
+                    const locked = (week ? lv !== level : lv > unlocked) || (daily && lv !== level)
                     return (
                       <button
                         key={lv}
@@ -169,6 +170,7 @@ export function GameShell({ game, initialLevel, daily }: { game: GameDef; initia
             onRetry={() => start()}
             onNext={outcome.unlockedLevel || (outcome.result.passed && level < unlocked) ? () => start(Math.min(level + 1, MAX_LEVEL)) : undefined}
             daily={daily}
+            week={week}
           />
         )}
       </AnimatePresence>
@@ -509,7 +511,7 @@ function PlayArea({
   )
 }
 
-function Result({ game, outcome, onRetry, onNext, daily }: { game: GameDef; outcome: RecordOutcome; onRetry: () => void; onNext?: () => void; daily: boolean }) {
+function Result({ game, outcome, onRetry, onNext, daily, week = false }: { game: GameDef; outcome: RecordOutcome; onRetry: () => void; onNext?: () => void; daily: boolean; week?: boolean }) {
   const r = outcome.result
   const needed = Math.round(passAccuracy(r.level) * 100)
   const headline = r.passed ? (r.stars === 3 ? 'Brilliant!' : r.stars === 2 ? 'Great job!' : 'Level passed!') : 'Good try!'
@@ -522,8 +524,8 @@ function Result({ game, outcome, onRetry, onNext, daily }: { game: GameDef; outc
         stars={r.stars}
         title={headline}
         onReplay={onRetry}
-        homeHref={daily ? '/brain' : `/brain/games/${game.category}`}
-        homeLabel={daily ? 'Brain Gym' : 'More games'}
+        homeHref={week ? '/brain/challenge' : daily ? '/brain' : `/brain/games/${game.category}`}
+        homeLabel={week ? 'Weekly challenge' : daily ? 'Brain Gym' : 'More games'}
         detail={
           <>
             <p>{game.title} · Level {r.level}</p>
@@ -537,7 +539,7 @@ function Result({ game, outcome, onRetry, onNext, daily }: { game: GameDef; outc
           </>
         }
         extra={
-          onNext && !daily ? (
+          onNext && !daily && !week ? (
             <KzButton size="xl" tone="success" onClick={onNext} icon={<ArrowRight aria-hidden />}>
               Next level
             </KzButton>

@@ -6,6 +6,7 @@
  * The router calls syncNative(path) on every route change.
  */
 import { useEffect, useRef } from 'react'
+import { currentT, type Key } from './i18n'
 
 type Kit = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
 declare global {
@@ -36,16 +37,16 @@ export type TabId = (typeof TABS)[number]['id']
 /** Which tab a path belongs to. */
 export function tabOf(path: string): TabId {
   const seg = path.split('/')[1] ?? ''
-  if (['learn', 'words', 'garden'].includes(seg)) return 'learn'
-  if (['play', 'puzzles', 'brain'].includes(seg)) return 'play'
-  if (['explore', 'maps', 'money'].includes(seg)) return 'explore'
+  if (['learn', 'words', 'garden', 'phonics', 'maths'].includes(seg)) return 'learn'
+  if (['play', 'puzzles', 'brain', 'stories', 'studio'].includes(seg)) return 'play'
+  if (['explore', 'maps', 'money', 'culture', 'feelings'].includes(seg)) return 'explore'
   if (['progress', 'parent', 'settings', 'players'].includes(seg)) return 'progress'
   return 'home'
 }
 
 /** Paths where a game owns the screen: no tab bar (web and app). */
 export function isImmersive(path: string): boolean {
-  return /^\/(brain\/play|puzzles\/play|words\/play)(\/|$)/.test(path) || /^\/maps\/(games\/|puzzle\/|quiz)/.test(path)
+  return /^\/(brain\/play|puzzles\/play|words\/play|maths\/play|phonics\/play|culture\/play|stories\/(read|rhyme))(\/|$)/.test(path) || /^\/maps\/(games\/|puzzle\/|quiz)/.test(path)
 }
 
 let mode: 'android' | 'ios' | null = null
@@ -54,12 +55,14 @@ let m3: Kit | null = null
 export const nativeMode = () => mode
 
 export function initNative() {
+  const t = currentT() // tab labels in the chosen language (Settings → Language reloads the phone apps to apply)
+  const label = (id: string) => t(`nav.${id}` as Key)
   const ios = window.KolamIOS
     ? window.KolamIOS.init({
         appName: 'KidZone',
         uaTokens: ['KidzZone-iOS', 'KidZZone-iOS'],
         tint: { light: '#2E3A8C', dark: '#9AA6F0' },
-        tabs: TABS.map((t) => ({ id: t.id, label: t.label, icon: t.ios, href: t.href })),
+        tabs: TABS.map((x) => ({ id: x.id, label: label(x.id), icon: x.ios, href: x.href })),
         currentTab: 'home',
         content: '#main',
       })
@@ -73,8 +76,8 @@ export function initNative() {
       primary: '#2E3A8C',
       title: 'KidZone',
       home: '#/',
-      destinations: TABS.map((t) => ({ id: t.id, label: t.label, icon: t.m3, href: t.href })),
-      actions: [{ icon: 'settings', label: 'Settings', onClick: () => (window.location.hash = '#/settings') }],
+      destinations: TABS.map((x) => ({ id: x.id, label: label(x.id), icon: x.m3, href: x.href })),
+      actions: [{ icon: 'settings', label: label('settings'), onClick: () => (window.location.hash = '#/settings') }],
       icons: ['arrow_back', 'settings', 'volume_up', 'volume_off'],
     })
   }
