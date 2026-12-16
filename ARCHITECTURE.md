@@ -67,7 +67,7 @@ kit, `record()` into the shared progress, and a small save per world (`src/world
 |---|---|---|
 | Phonics | `src/worlds/phonics` | Letter sounds spelled for a speech voice; quizzes on `kit/QuizGame.tsx`; tracing on `kit/Tracer.tsx` (covers ≥ 50% of the pale letter → 1–3 stars). |
 | Maths | `src/worlds/maths` | `levels.ts` generates eight questions per stop (seeded, unit-tested); a stop opens after a star on the one before (or by age band). |
-| Stories | `src/worlds/stories` | Pages are a backdrop plus pictures (`Scene.tsx`); read-along highlight from `speechSynthesis` word boundaries, or an estimate where the voice sends none (native TTS). |
+| Stories | `src/worlds/stories` | Pages are a backdrop plus pictures (`Scene.tsx`); read-along highlight from `speechSynthesis` word boundaries, or an estimate where the voice sends none (native TTS). Videos tab plays `public/videos/*.mp4`, rendered by `tools/render-videos.mjs` from `tools/videos/clips.js` (which also writes `videos.generated.ts`); the service worker leaves `/videos/` to the network. |
 | Studio | `src/worlds/studio` | Canvas drawing saved as small JPEGs under `kz-drawings:<child id>` (on the device only, not in the account copy); Web Audio xylophone and drums. |
 | Festivals | `src/worlds/culture` | Festival and national-symbol cards with one fact each; quizzes on `QuizGame`. |
 | Feel Good | `src/worlds/feelings` | Mood per day, habits per day, movement breaks; each kind reports once a day. |

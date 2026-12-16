@@ -3,10 +3,10 @@
  * (speechSynthesis boundary events); where a voice does not (the phone apps' native voices), the highlight follows
  * an estimate of the reading speed instead.
  */
-import { ArrowLeft, ArrowRight, Check, Pause, Volume2, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Clapperboard, Pause, Volume2, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom'
-import { Art3D, GameComplete, KzButton } from '../../play/ui'
+import { Art3D, GameComplete, KzButton, KzButtonLink } from '../../play/ui'
 import { hush, isNativeApp, say, scriptLang, soundOn, voiceFor, voiceRate } from '../../shared/speech'
 import { record } from '../../shared/store'
 import { worldMeta } from '../../shared/worlds'
@@ -15,6 +15,7 @@ import { WorldFrame } from '../../shell/WorldFrame'
 import { KEYS, useSaved } from '../kit/storage'
 import { RHYMES, STORIES, type Rhyme, type Story } from './data'
 import { Scene } from './Scene'
+import { VIDEOS, type Video } from './videos.generated'
 import { splitWords, wordAt } from './words'
 
 const M = worldMeta('stories')
@@ -321,6 +322,86 @@ function RhymeView({ rhyme }: { rhyme: Rhyme }) {
   )
 }
 
+const mmss = (n: number) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`
+
+/** KidZone's own short cartoons (rendered by tools/render-videos.mjs; no outside videos, no ads). */
+function VideoList() {
+  const [save] = useSaved<StoriesSave>(KEYS.stories, EMPTY)
+  return (
+    <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-6 pb-10">
+      <KiliSays tone="soft" text="Short cartoons made just for KidZone. Count, sing and watch along!" />
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {VIDEOS.map((v) => (
+          <li key={v.id}>
+            <Link to={`/stories/video/${v.id}`} className="kz-card group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-card" aria-label={`${v.title}. ${v.kind} video, ${v.seconds} seconds.${save.read[`video:${v.id}`] ? ' Watched before.' : ''}`}>
+              <span className="relative block aspect-video w-full overflow-hidden bg-[var(--kz-soft)]">
+                <img src={v.poster} alt="" loading="lazy" className="h-full w-full object-cover" />
+                <span className="absolute right-2 bottom-2 rounded-full bg-black/70 px-2 py-0.5 text-sm font-bold text-white">{mmss(v.seconds)}</span>
+              </span>
+              <span className="flex flex-1 flex-col gap-1 p-4">
+                <span className="text-xl leading-tight font-black">{v.title}</span>
+                <span className="text-sm text-ink-soft">{v.blurb}</span>
+                {save.read[`video:${v.id}`] ? <span className="mt-auto flex items-center gap-1 pt-2 text-sm font-bold text-success"><Check size={16} aria-hidden /> Watched {save.read[`video:${v.id}`]}×</span> : null}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="text-center text-sm text-ink-soft">Every cartoon here is drawn, written and scored for KidZone.</p>
+    </div>
+  )
+}
+
+function VideoPage() {
+  const { id } = useParams()
+  const video = VIDEOS.find((v) => v.id === id)
+  if (!video) return <p className="p-6">That video could not be found. <Link to="/stories/videos" className="font-bold text-brand">All videos</Link></p>
+  return <VideoView key={video.id} video={video} />
+}
+
+function VideoView({ video }: { video: Video }) {
+  const [, update] = useSaved<StoriesSave>(KEYS.stories, EMPTY)
+  const counted = useRef(false)
+  const i = VIDEOS.findIndex((v) => v.id === video.id)
+  const next = VIDEOS[(i + 1) % VIDEOS.length]
+  useEffect(() => hush(), [])
+  const ended = () => {
+    if (counted.current) return
+    counted.current = true
+    update((v) => ({ read: { ...v.read, [`video:${video.id}`]: (v.read[`video:${video.id}`] ?? 0) + 1 } }))
+    record('stories', { id: `video:${video.id}`, title: video.title, stars: 3, xp: 10 })
+  }
+  return (
+    <div className="mx-auto flex max-w-4xl flex-col gap-4 px-4 pt-3 pb-10">
+      <div className="flex items-center gap-3">
+        <Link to="/stories/videos" className="kz-btn kz-btn-secondary kz-btn-md !px-0" aria-label="Close the video" data-no-announce><X aria-hidden /></Link>
+        <h1 className="min-w-0 flex-1 truncate text-xl font-black sm:text-2xl">{video.title}</h1>
+      </div>
+      <video
+        className="aspect-video w-full rounded-[1.6rem] bg-black shadow-card"
+        src={video.src}
+        poster={video.poster}
+        controls
+        playsInline
+        preload="metadata"
+        controlsList="nodownload noremoteplayback"
+        disablePictureInPicture
+        onEnded={ended}
+        aria-label={`${video.title}, a ${video.seconds} second cartoon`}
+      />
+      <details className="rounded-3xl bg-white p-4 shadow-card">
+        <summary className="cursor-pointer text-lg font-black">Words in this video</summary>
+        <ul className="mt-2 flex flex-col gap-1 text-lg">
+          {video.words.map((w, k) => <li key={k}>{w}</li>)}
+        </ul>
+      </details>
+      <div className="flex justify-center">
+        <KzButtonLink to={`/stories/video/${next.id}`} tone="primary" icon={<Clapperboard aria-hidden />} label={`Next video: ${next.title}`}>Next video</KzButtonLink>
+      </div>
+    </div>
+  )
+}
+
 export default function StoriesWorld() {
   return (
     <WorldFrame
@@ -328,6 +409,7 @@ export default function StoriesWorld() {
       tabs={[
         { to: '/stories', label: 'Stories', end: true },
         { to: '/stories/rhymes', label: 'Rhymes' },
+        { to: '/stories/videos', label: 'Videos' },
       ]}
     >
       <Routes>
@@ -335,6 +417,8 @@ export default function StoriesWorld() {
         <Route path="read/:id" element={<Reader />} />
         <Route path="rhymes" element={<RhymeList />} />
         <Route path="rhyme/:id" element={<RhymeReader />} />
+        <Route path="videos" element={<VideoList />} />
+        <Route path="video/:id" element={<VideoPage />} />
       </Routes>
     </WorldFrame>
   )

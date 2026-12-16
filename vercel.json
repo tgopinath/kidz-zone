@@ -12,7 +12,7 @@
       ]
     },
     {
-      "source": "/(art3d|shell|money|garden|icons)/(.*)",
+      "source": "/(art3d|shell|money|garden|icons|videos)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

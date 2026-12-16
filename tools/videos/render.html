@@ -1,0 +1,76 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>KidZone video renderer</title>
+<body style="margin:0;background:#000">
+<canvas id="c" width="640" height="360"></canvas>
+<script type="module">
+// Plays one clip on the canvas with its music and records both with MediaRecorder. Driven by tools/render-videos.mjs.
+import { CLIPS } from './clips.js';
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const load = (f) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = `/public/art3d/${f}.webp`; });
+
+async function prepare(id) {
+  const clip = CLIPS.find((c) => c.id === id);
+  const img = {};
+  for (const [k, f] of Object.entries(clip.pics)) img[k] = await load(f);
+  return { clip, img };
+}
+
+window.poster = async (id, at) => {
+  const { clip, img } = await prepare(id);
+  clip.draw(ctx, at, img);
+  return canvas.toDataURL('image/jpeg', 0.8);
+};
+
+window.mime = () => ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus'].find((m) => MediaRecorder.isTypeSupported(m));
+
+window.record = async (id) => {
+  const { clip, img } = await prepare(id);
+  const ac = new AudioContext({ sampleRate: 44100 });
+  await ac.resume();
+  const dest = ac.createMediaStreamDestination();
+  const master = ac.createGain();
+  master.gain.value = 0.9;
+  master.connect(dest);
+  const stream = new MediaStream([...canvas.captureStream(25).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+  const mimeType = window.mime();
+  const rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 420000, audioBitsPerSecond: 64000 });
+  const chunks = [];
+  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  clip.draw(ctx, 0, img);
+  rec.start(1000);
+  const t0 = ac.currentTime + 0.05;
+  for (const n of clip.notes()) {
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = n.type;
+    o.frequency.value = 440 * Math.pow(2, (n.n - 69) / 12);
+    const s = t0 + n.t;
+    g.gain.setValueAtTime(0, s);
+    g.gain.linearRampToValueAtTime(n.v, s + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, s + n.d);
+    o.connect(g).connect(master);
+    o.start(s);
+    o.stop(s + n.d + 0.05);
+  }
+  await new Promise((done) => {
+    const tick = () => {
+      const t = ac.currentTime - t0;
+      clip.draw(ctx, Math.max(0, t), img);
+      if (t >= clip.duration) return done();
+      setTimeout(tick, 1000 / 30);
+    };
+    tick();
+  });
+  await new Promise((r) => { rec.onstop = r; rec.stop(); });
+  const blob = new Blob(chunks, { type: mimeType });
+  const buf = new Uint8Array(await blob.arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  await ac.close();
+  return { mimeType, data: btoa(bin) };
+};
+window.ready = true;
+</script>
+</body>

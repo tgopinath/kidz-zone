@@ -13,7 +13,7 @@ Live: https://kidz-zone-mu.vercel.app
 | Learn | Maths | KidZone | A path of 15 stops with stars: counting, adding and taking away within 5, 10 and 20, doubles, then times tables 2–10 |
 | Play | Puzzles | Puzzle Quest | Eight adaptive puzzle types (jigsaw, shapes, numbers, stories, memory, logic, patterns, mazes) |
 | Play | Brain Gym | Brain Gym | 37 mini-games in eight zones, ten levels each, daily challenges, and a weekly brain challenge (five games, one brain score, new every Monday) |
-| Play | Stories | KidZone | 8 original picture stories (Tamil folk-style and Panchatantra retellings among them) and 9 rhymes, read aloud with each word lighting up |
+| Play | Stories | KidZone | 8 original picture stories (Tamil folk-style and Panchatantra retellings among them) and 9 rhymes, read aloud with each word lighting up, plus 5 short original cartoons (counting, colours, shapes, a sing-along and a fable) |
 | Play | Studio | KidZone | A drawing canvas with colours, stamps and undo, saved to the child's profile; a xylophone with follow-the-lights songs and a drum pad (Web Audio) |
 | Explore | Maps | Map Explorer | India's 28 states, 8 Union Territories and every district on official boundaries, plus a 3D globe; EN/Tamil read-aloud |
 | Explore | Money | Money Master | Real RBI specimen notes and coins at true relative size; make amounts, endless challenges |
@@ -70,6 +70,9 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for how the six apps were brought togethe
   ramSeraph/indian_admin_boundaries (CC0); world map from Natural Earth, India point-of-view edition (public domain);
   country data from mledoze/countries (ODbL); photos from Wikimedia Commons, credited under each photo.
 - Speech uses the device's own voices (Web Speech API; native text-to-speech inside the phone apps).
+- The 5 cartoons in Stories > Videos are KidZone's own: drawn on a canvas from the app's Fluent Emoji 3D pictures,
+  captions written for KidZone and synth music, recorded to MP4 by `node tools/render-videos.mjs` (system Chrome,
+  headless; clips are defined in `tools/videos/clips.js`). Twinkle, Twinkle uses public-domain words and tune.
 - Stories, Kili and the story pictures' pot and kolam drawings were made for KidZone. Folk tales (the thirsty crow,
   the monkey and the crocodile) are retold in new words. Rhymes are traditional and in the public domain (English
   nursery rhymes, the Tamil folk rhyme "Nila Nila Odi Vaa") or were written for KidZone. Instrument sounds are

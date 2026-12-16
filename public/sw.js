@@ -8,6 +8,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   const url = new URL(req.url);
+  if (url.pathname.startsWith('/videos/')) return; // videos stream with range requests straight from the network
   const asset = /^\/(assets|garden|money|maps|icons|art3d|shell)\//.test(url.pathname);
   if (asset) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })));

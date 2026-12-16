@@ -41,7 +41,7 @@ const en = {
   't.maths': 'A path from counting to times tables',
   't.puzzles': 'Eight puzzle types that adapt to the child',
   't.brain': '37 mini-games and a weekly brain challenge',
-  't.stories': 'Picture stories and rhymes read aloud',
+  't.stories': 'Picture stories, rhymes and short cartoons',
   't.studio': 'Draw with colours and stamps, play a xylophone and drums',
   't.maps': 'India’s states and districts, and the whole world',
   't.money': 'Real rupee notes and coins, true to size',
