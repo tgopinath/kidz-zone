@@ -16,9 +16,9 @@
  * (--color-primary family) on its wrapper (.w-<id>, see the bottom of this file).
  */
 @theme {
-  --font-display: Lato, "Noto Sans Tamil", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: Lato, "Noto Sans Tamil", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-reader: Andika, Lato, system-ui, sans-serif;
+  --font-display: "BT Emoji", Lato, "Noto Sans Tamil", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "BT Emoji", Lato, "Noto Sans Tamil", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-reader: "BT Emoji", Andika, Lato, system-ui, sans-serif;
 
   --color-brand: #2e3a8c;
   --color-brand-soft: #e8eaf6;
@@ -64,7 +64,7 @@
   --color-lilac-300: #c3b9e6;
 
   /* extra colour names used by the worlds, toned */
-  --font-body: Lato, "Noto Sans Tamil", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "BT Emoji", Lato, "Noto Sans Tamil", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
   --color-candy: #d6457c;
   --color-sky: #3aa6d0;
   --color-sun: #f2c230;
@@ -109,19 +109,19 @@ html[data-text="larger"] { font-size: 125%; }
 body {
   margin: 0;
   min-height: 100dvh;
-  font-family: var(--font-sans);
+  font-family: "BT Emoji", var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
   color: var(--color-ink);
   background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+h1, h2, h3, h4, .font-display { font-family: "BT Emoji", var(--font-display); letter-spacing: -0.01em; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
 
 /* Emoji pictures inside the games keep their colour font */
-.emoji-3d { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; display: inline-block; filter: drop-shadow(0 6px 5px rgba(31, 36, 51, 0.16)); }
+.emoji-3d { font-family: "BT Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; display: inline-block; filter: drop-shadow(0 6px 5px rgba(31, 36, 51, 0.16)); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 

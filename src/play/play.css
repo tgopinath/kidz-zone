@@ -61,7 +61,7 @@ html.reduce-motion #main :where(button, [role="button"], a[href][class]):active 
 .kz-fill { container-type: inline-size; }
 .kz-fill .kz-e3d, .kz-fill .kz-art { width: 74cqi !important; height: 74cqi !important; max-width: none; vertical-align: middle; }
 .kz-art { display: inline-block; object-fit: contain; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 8px 10px rgb(31 36 51 / 0.18)); }
-.kz-art-emoji { display: inline-grid; place-items: center; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.kz-art-emoji { display: inline-grid; place-items: center; line-height: 1; font-family: "BT Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 
 /* ---------- buttons ---------- */
 .kz-btn {

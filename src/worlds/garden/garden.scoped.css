@@ -126,23 +126,23 @@
 .w-garden .art { display: block; object-fit: contain; -webkit-user-drag: none; user-select: none; }
 .w-garden .pic .art { width: 140px; height: 140px; }
 .w-garden .pic.sm .art { width: 96px; height: 96px; }
-.w-garden .word { font-family: var(--reader); font-weight: 700; font-size: 44px; letter-spacing: 0.06em; line-height: 1.1; overflow-wrap: anywhere; }
-.w-garden .sentence { font-family: var(--reader); font-size: 28px; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+.w-garden .word { font-family: "BT Emoji", var(--reader); font-weight: 700; font-size: 44px; letter-spacing: 0.06em; line-height: 1.1; overflow-wrap: anywhere; }
+.w-garden .sentence { font-family: "BT Emoji", var(--reader); font-size: 28px; line-height: 1.3; font-weight: 700; text-wrap: balance; }
 .w-garden .blank { display: inline-block; min-width: 2.2em; border-bottom: 4px dashed var(--secondary); color: var(--secondary-text); }
 .w-garden .word .blank { width: 0.85em; min-width: 0; height: 0.95em; vertical-align: -0.12em; color: transparent; border: 3px dashed var(--secondary); border-radius: var(--radius-sm); margin: 0 0.08em; }
 .w-garden .opts.n3 { grid-template-columns: repeat(3, 1fr); }
 .w-garden .hear { min-height: 40px; border-radius: var(--radius-pill); padding: 0 var(--space-4); }
 .w-garden .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; }
-.w-garden .opt { font-family: var(--reader); font-size: 24px; font-weight: 700; background: var(--surface-sunken); border: 3px solid var(--line); border-radius: var(--radius-lg); padding: 10px 6px; min-height: 58px; cursor: pointer; color: var(--ink); }
+.w-garden .opt { font-family: "BT Emoji", var(--reader); font-size: 24px; font-weight: 700; background: var(--surface-sunken); border: 3px solid var(--line); border-radius: var(--radius-lg); padding: 10px 6px; min-height: 58px; cursor: pointer; color: var(--ink); }
 .w-garden .opt:hover { border-color: var(--secondary); }
 .w-garden .opt.wrong { position: relative; border-color: var(--danger); color: var(--danger); background: var(--danger-soft); opacity: .75; cursor: default; }
 .w-garden .opt.wrong::after { content: ""; position: absolute; left: 22%; right: 22%; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; background: currentColor; transform: rotate(-14deg); }
 .w-garden .opt.letter { font-size: 30px; }
 .w-garden .slots { display: flex; gap: var(--space-2); justify-content: center; flex-wrap: wrap; }
-.w-garden .slot { width: 46px; height: 54px; border-radius: var(--radius-md); border: 3px dashed var(--line-strong); display: grid; place-items: center; font-family: var(--reader); font-weight: 700; font-size: 30px; }
+.w-garden .slot { width: 46px; height: 54px; border-radius: var(--radius-md); border: 3px dashed var(--line-strong); display: grid; place-items: center; font-family: "BT Emoji", var(--reader); font-weight: 700; font-size: 30px; }
 .w-garden .slot.full { border-style: solid; border-color: var(--secondary); color: var(--secondary-text); background: var(--secondary-soft); }
 .w-garden .tiles { display: flex; gap: var(--space-2); justify-content: center; flex-wrap: wrap; }
-.w-garden .tile { width: 50px; height: 54px; border-radius: var(--radius-md); background: var(--warning-soft); color: var(--warning); border: 2px solid color-mix(in srgb, var(--warning) 45%, transparent); font-family: var(--reader); font-weight: 700; font-size: 28px; box-shadow: 0 4px 0 color-mix(in srgb, var(--warning) 45%, transparent); cursor: pointer; }
+.w-garden .tile { width: 50px; height: 54px; border-radius: var(--radius-md); background: var(--warning-soft); color: var(--warning); border: 2px solid color-mix(in srgb, var(--warning) 45%, transparent); font-family: "BT Emoji", var(--reader); font-weight: 700; font-size: 28px; box-shadow: 0 4px 0 color-mix(in srgb, var(--warning) 45%, transparent); cursor: pointer; }
 .w-garden .tile:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--warning) 45%, transparent); }
 .w-garden .tile:disabled { visibility: hidden; }
 .w-garden .undo { min-height: 36px; }
@@ -219,7 +219,7 @@
 .w-garden .chip.pic .art { width: 40px; height: 40px; }
 .w-garden .swatch { width: 20px; height: 20px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 2px #0000001f; }
 .w-garden .preview { margin: var(--space-2) 0 0; color: var(--ink-2); font-weight: 700; }
-.w-garden .preview q { font-family: var(--reader); color: var(--primary-text); quotes: "\201C" "\201D"; }
+.w-garden .preview q { font-family: "BT Emoji", var(--reader); color: var(--primary-text); quotes: "\201C" "\201D"; }
 @media (max-width: 420px) { .w-garden .chip.pic { width: 52px; height: 52px; } .w-garden .hello b { font-size: 22px; } .w-garden .hello span.line { font-size: 16px; line-height: 22px; } }
 .w-garden .hello p { margin: 0; }
 

@@ -17,11 +17,11 @@
 /* ================= Home ================= */
 .w-puzzles .home-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
 .w-puzzles .me-btn { display: flex; align-items: center; gap: 12px; background: #fff; border: 0; border-radius: 999px; padding: 6px 18px 6px 6px; box-shadow: var(--shadow-sm); cursor: pointer; }
-.w-puzzles .me-name { font-family: var(--font-display); font-size: 20px; }
+.w-puzzles .me-name { font-family: "BT Emoji", var(--font-display); font-size: 20px; }
 .w-puzzles .lvl { background: var(--purple); color: #fff; font-weight: 800; font-size: 12px; padding: 2px 8px; border-radius: 99px; }
 .w-puzzles .home-stats { display: flex; gap: 8px; flex: 1; flex-wrap: wrap; }
 .w-puzzles .stat { background: #fff; border-radius: 999px; padding: 8px 14px; font-size: 18px; box-shadow: var(--shadow-sm); white-space: nowrap; }
-.w-puzzles .stat b { font-family: var(--font-display); }
+.w-puzzles .stat b { font-family: "BT Emoji", var(--font-display); }
 @media (max-width: 600px) {
   .w-puzzles .home-top { gap: 8px; flex-wrap: nowrap; display: grid; grid-template-columns: 1fr auto; }
   .w-puzzles .home-stats { grid-column: 1 / -1; grid-row: 2; }
@@ -53,7 +53,7 @@
 .w-puzzles .hero-card.daily.done { background: linear-gradient(135deg, #7ED9A0, #34C46A); }
 .w-puzzles .hero-emoji { font-size: 44px; width: 64px; height: 64px; display: grid; place-items: center; background: rgba(255,255,255,0.22); border-radius: 20px; flex: none; }
 .w-puzzles .hero-kicker { font-weight: 800; font-size: 13px; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
-.w-puzzles .hero-title { font-family: var(--font-display); font-size: 22px; }
+.w-puzzles .hero-title { font-family: "BT Emoji", var(--font-display); font-size: 22px; }
 .w-puzzles .hero-go { margin-left: auto; font-size: 22px; background: rgba(255,255,255,0.25); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; }
 .w-puzzles .hero-go:empty { display: none; }
 
@@ -77,7 +77,7 @@
 .w-puzzles .world-node.locked .world-emoji { font-size: 30px; opacity: 0.7; }
 .w-puzzles .world-node.current .world-ball { animation: glow 1.6s ease-in-out infinite; }
 .w-puzzles .world-me { position: absolute; top: -18px; right: -14px; animation: float 2s ease-in-out infinite; }
-.w-puzzles .world-name { font-family: var(--font-display); font-weight: 600; font-size: 15px; text-align: center; line-height: 1.15; background: rgba(255,255,255,0.9); padding: 2px 8px; border-radius: 10px; }
+.w-puzzles .world-name { font-family: "BT Emoji", var(--font-display); font-weight: 600; font-size: 15px; text-align: center; line-height: 1.15; background: rgba(255,255,255,0.9); padding: 2px 8px; border-radius: 10px; }
 .w-puzzles .world-node.locked .world-name { color: var(--ink-3); }
 .w-puzzles .world-prog { font-size: 12px; font-weight: 800; color: var(--ink-2); background: #fff; border-radius: 99px; padding: 1px 8px; box-shadow: var(--shadow-sm); }
 @media (max-width: 480px) {
@@ -119,7 +119,7 @@
 .w-puzzles .play { min-height: 100%; display: flex; flex-direction: column; padding: calc(12px + var(--safe-top)) 16px calc(16px + var(--safe-bottom)); max-width: 1100px; margin: 0 auto; width: 100%; }
 .w-puzzles .play-top { display: flex; align-items: center; gap: 8px; }
 .w-puzzles .play-title { display: flex; flex-direction: column; gap: 6px; padding: 0 6px; }
-.w-puzzles .play-cat { font-family: var(--font-display); font-weight: 600; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-puzzles .play-cat { font-family: "BT Emoji", var(--font-display); font-weight: 600; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .w-puzzles .play-timer { font-weight: 800; background: #fff; border-radius: 99px; padding: 8px 12px; box-shadow: var(--shadow-sm); white-space: nowrap; }
 .w-puzzles .play-timer.low { color: #D14545; animation: wiggle 0.6s infinite; }
 .w-puzzles .play-instruction { text-align: center; font-weight: 800; color: var(--ink-2); margin: 14px 0 10px; font-size: 17px; }
@@ -160,7 +160,7 @@
 .w-puzzles .mem-inner { position: relative; display: block; width: 100%; height: 100%; transition: transform 0.35s; transform-style: preserve-3d; }
 .w-puzzles .mem-card.up .mem-inner { transform: rotateY(180deg); }
 .w-puzzles .mem-back, .w-puzzles .mem-face { position: absolute; inset: 0; border-radius: 18px; display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.w-puzzles .mem-back { background: linear-gradient(135deg, #51CF66, #2FB380); color: #fff; font-family: var(--font-display); font-size: 34px; box-shadow: 0 4px 0 #23905F; }
+.w-puzzles .mem-back { background: linear-gradient(135deg, #51CF66, #2FB380); color: #fff; font-family: "BT Emoji", var(--font-display); font-size: 34px; box-shadow: 0 4px 0 #23905F; }
 .w-puzzles .mem-face { background: #fff; transform: rotateY(180deg); font-size: clamp(28px, 7vw, 56px); box-shadow: 0 4px 0 var(--line), var(--shadow-sm); }
 .w-puzzles .mem-card.matched .mem-face { background: #E2F8EA; animation: bounce-in 0.35s; }
 
@@ -170,7 +170,7 @@
 .w-puzzles .choice-seq { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; background: #fff; padding: 16px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
 .w-puzzles .seq-cell { width: clamp(56px, 12vw, 84px); height: clamp(56px, 12vw, 84px); display: grid; place-items: center; border-radius: 18px; background: #F5F8FD; }
 .w-puzzles .seq-cell.hole { border: 3px dashed var(--purple); background: var(--purple-50); }
-.w-puzzles .seq-cell.hole .q { font-family: var(--font-display); font-size: 34px; color: var(--purple); }
+.w-puzzles .seq-cell.hole .q { font-family: "BT Emoji", var(--font-display); font-size: 34px; color: var(--purple); }
 .w-puzzles .seq-cell.filled { animation: bounce-in 0.4s; border-style: solid; border-color: var(--green); background: #E2F8EA; }
 .w-puzzles .choice-visual { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 520px; background: #fff; padding: 16px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
 .w-puzzles .vis-item { display: grid; place-items: center; min-width: 52px; }
@@ -210,7 +210,7 @@
 .w-puzzles .arr-slot.over { background: rgba(59,169,245,0.18); }
 .w-puzzles .arr-slot.done { border-style: solid; border-color: var(--green); background: #F0FBF4; animation: bounce-in 0.3s; }
 .w-puzzles .arr-num { position: absolute; top: 6px; left: 10px; font-weight: 800; color: var(--ink-3); font-size: 14px; }
-.w-puzzles .arr-empty { font-family: var(--font-display); font-size: 34px; color: #C9D3E6; }
+.w-puzzles .arr-empty { font-family: "BT Emoji", var(--font-display); font-size: 34px; color: #C9D3E6; }
 .w-puzzles .arr-emoji { font-size: clamp(40px, 9vw, 56px); line-height: 1; }
 .w-puzzles .arr-label { font-size: 13px; font-weight: 800; color: var(--ink-2); text-align: center; line-height: 1.2; }
 .w-puzzles .arr-cards { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
@@ -231,7 +231,7 @@
 .w-puzzles .pin-dots span { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--ink-3); }
 .w-puzzles .pin-dots span.on { background: var(--purple); border-color: var(--purple); }
 .w-puzzles .pin-pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px; justify-content: center; }
-.w-puzzles .pin-key { height: 64px; border-radius: 20px; border: 0; background: #F2F5FA; font-family: var(--font-display); font-size: 26px; cursor: pointer; box-shadow: 0 3px 0 var(--line); }
+.w-puzzles .pin-key { height: 64px; border-radius: 20px; border: 0; background: #F2F5FA; font-family: "BT Emoji", var(--font-display); font-size: 26px; cursor: pointer; box-shadow: 0 3px 0 var(--line); }
 .w-puzzles .pin-key:active { transform: translateY(2px); box-shadow: none; }
 
 /* ================= Parent dashboard ================= */
@@ -242,7 +242,7 @@
 @media (max-width: 1000px) { .w-puzzles .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .w-puzzles .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
 .w-puzzles .kpi { display: flex; flex-direction: column; gap: 4px; padding: 16px; }
-.w-puzzles .kpi-v { font-family: var(--font-display); font-size: 28px; }
+.w-puzzles .kpi-v { font-family: "BT Emoji", var(--font-display); font-size: 28px; }
 .w-puzzles .chart-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 @media (max-width: 1000px) { .w-puzzles .chart-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .w-puzzles .chart-grid { grid-template-columns: 1fr; } }
@@ -256,6 +256,6 @@
 .w-puzzles .ach-row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: #F7F9FC; }
 .w-puzzles .ach-row:not(.on) { opacity: 0.6; }
 .w-puzzles .child-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-.w-puzzles .add-child { border: 3px dashed var(--line); background: transparent; box-shadow: none; font-family: var(--font-display); font-size: 20px; color: var(--ink-2); cursor: pointer; min-height: 180px; }
+.w-puzzles .add-child { border: 3px dashed var(--line); background: transparent; box-shadow: none; font-family: "BT Emoji", var(--font-display); font-size: 20px; color: var(--ink-2); cursor: pointer; min-height: 180px; }
 .w-puzzles .custom-row { background: #F7F9FC; border-radius: 12px; padding: 8px 10px; gap: 10px; }
 .w-puzzles input[type='range'] { accent-color: var(--purple); width: 100%; }

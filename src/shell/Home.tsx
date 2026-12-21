@@ -69,22 +69,20 @@ export function WorldCard({ id }: { id: WorldId }) {
     <Link
       to={m.href}
       data-mk="press"
-      className="kz-card mk-card group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-card focus-visible:-translate-y-1"
+      className="kz-card mk-card group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-card focus-visible:-translate-y-1"
       aria-label={`${name}: ${tagline}. ${w.stars} ${t('home.stars')}. ${started ? t('card.continue') : t('card.start')}`}
     >
-      <div className="relative">
-        <WorldScene world={id} />
-        <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-white/90 py-0.5 pr-2 pl-1 text-sm font-black shadow-sm sm:top-3 sm:right-3 sm:py-1 sm:pr-2.5 sm:pl-1.5" aria-hidden>
-          <Art name="star" size={18} /> {w.stars}
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col p-3 sm:p-5">
-        <h3 className="text-xl leading-tight font-black sm:text-2xl">{name}</h3>
+      <WorldScene world={id} className="!aspect-[4/3]" />
+      <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full bg-white/90 py-0.5 pr-2 pl-1 text-sm font-black shadow-sm sm:top-3 sm:right-3 sm:py-1 sm:pr-2.5 sm:pl-1.5" aria-hidden>
+        <Art name="star" size={18} /> {w.stars}
+      </span>
+      <div className="relative flex flex-1 flex-col p-3 sm:p-5">
+        <h3 className="text-xl leading-tight font-black sm:text-2xl" style={{ color: m.accent }}>{name}</h3>
         <p className="mt-1 text-sm text-ink-soft sm:text-base">{tagline}</p>
         {/* phones: two cards a row, so the level sits above a full-width button */}
-        <div className="mt-auto flex flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
+        <div className="mt-auto flex flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <span className="min-w-0 text-xs font-bold text-ink-soft sm:text-sm">{w.levelLabel || (started ? t('card.played', { n: w.plays }) : t('card.notStarted'))}</span>
-          <span className="inline-flex min-h-16 shrink-0 items-center justify-center gap-1.5 rounded-full px-5 text-lg font-black text-white transition-[gap] group-hover:gap-2.5" style={{ background: m.accent }} aria-hidden>
+          <span className="inline-flex min-h-14 shrink-0 items-center justify-center gap-1.5 rounded-full px-5 text-lg font-black text-white transition-[gap] group-hover:gap-2.5" style={{ background: m.accent }} aria-hidden>
             {started ? t('card.continue') : t('card.start')} <ArrowRight size={17} />
           </span>
         </div>

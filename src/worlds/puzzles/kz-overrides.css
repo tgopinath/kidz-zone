@@ -1,7 +1,7 @@
 /* KidZone look for Puzzle Quest: Lato, white surfaces, hairline borders, flat buttons in the world's accent. */
 .w-puzzles {
-  --font-display: Lato, "Noto Sans Tamil", system-ui, sans-serif;
-  --font: Lato, "Noto Sans Tamil", system-ui, sans-serif;
+  --font-display: "BT Emoji", Lato, "Noto Sans Tamil", system-ui, sans-serif;
+  --font: "BT Emoji", Lato, "Noto Sans Tamil", system-ui, sans-serif;
   --sky: #0e66a3; --sky-600: #0b5285; --sky-50: #e4f1fa;
   --purple: #5b3cc4; --purple-600: #47309c; --purple-50: #efeafc;
   --green: #1d7f52; --green-600: #156541;
@@ -11,7 +11,7 @@
   --radius-sm: 10px; --radius: 16px; --radius-lg: 20px;
   --shadow-sm: 0 1px 2px rgb(31 36 51 / .05), 0 6px 18px -10px rgb(31 36 51 / .16);
   --shadow: 0 2px 4px rgb(31 36 51 / .06), 0 12px 28px -12px rgb(31 36 51 / .2);
-  font-family: var(--font);
+  font-family: "BT Emoji", var(--font);
   color: var(--ink);
 }
 .w-puzzles .kid-bg { background: var(--bg); }

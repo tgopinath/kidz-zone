@@ -130,7 +130,7 @@ function Draw() {
     const img = stampImage(stamp)
     if (img?.complete && img.naturalWidth) x.drawImage(img, p.x - s / 2, p.y - s / 2, s, s)
     else {
-      x.font = `${s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`
+      x.font = `${s}px "BT Emoji", "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`
       x.textAlign = 'center'
       x.textBaseline = 'middle'
       x.fillText(stamp, p.x, p.y)

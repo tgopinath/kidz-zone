@@ -122,7 +122,7 @@ function Tamil() {
         {UYIR.map((u) => (
           <li key={u.letter}>
             <button type="button" data-no-announce onClick={() => speak(tamilSay(u))} className="kz-card flex min-h-32 w-full flex-col items-center justify-center gap-1 rounded-3xl border border-line bg-white p-2 transition hover:-translate-y-0.5 hover:shadow-card" aria-label={`${u.letter}, ${u.roman}, as in ${u.wordRoman}, ${u.meaning}`}>
-              <span className="text-5xl font-black" style={{ color: M.accent, fontFamily: '"Noto Sans Tamil", sans-serif' }}>{u.letter}</span>
+              <span className="text-5xl font-black" style={{ color: M.accent, fontFamily: '"BT Emoji", "Noto Sans Tamil", sans-serif' }}>{u.letter}</span>
               <span className="text-sm font-bold text-ink-soft">{u.roman}</span>
               <span className="flex items-center gap-1 text-sm font-bold"><Art3D emoji={u.emoji} size={24} /> {u.word}</span>
               <span className="text-xs text-ink-soft">{u.wordRoman} · {u.meaning}</span>

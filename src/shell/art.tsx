@@ -58,7 +58,6 @@ export function WorldBadge({ world, size = 48, done = false }: { world: WorldId;
  *  and, inside a card with the class mk-card, its pictures lift and spread on hover ("scene-main", "scene-a", "scene-b"). */
 export function WorldScene({ world, className = '' }: { world: WorldId; className?: string }) {
   const m = worldMeta(world)
-  const art = WORLD_ART[world]
   return (
     <div
       data-mk="skeleton"
@@ -66,19 +65,7 @@ export function WorldScene({ world, className = '' }: { world: WorldId; classNam
       style={{ background: `radial-gradient(120% 90% at 30% 110%, ${m.accent}1f, transparent 60%), radial-gradient(70% 80% at 85% 10%, #ffffffb3, transparent 70%), ${m.soft}` }}
       aria-hidden
     >
-      {art ? (
-        <>
-          <img src={artSrc(art[0])} alt="" loading="lazy" decoding="async" draggable={false} data-mk="scene-main" className="absolute select-none" style={{ left: '14%', top: '12%', height: '78%', aspectRatio: '1', filter: `drop-shadow(0 14px 16px ${m.accent}38)` }} />
-          <img src={artSrc(art[1])} alt="" loading="lazy" decoding="async" draggable={false} data-mk="scene-a" className="absolute select-none" style={{ right: '22%', top: '14%', height: '38%', aspectRatio: '1', rotate: '8deg', filter: `drop-shadow(0 8px 10px ${m.accent}30)` }} />
-          <img src={artSrc(art[2])} alt="" loading="lazy" decoding="async" draggable={false} data-mk="scene-b" className="absolute select-none" style={{ right: '8%', bottom: '10%', height: '44%', aspectRatio: '1', rotate: '-6deg', filter: `drop-shadow(0 8px 10px ${m.accent}30)` }} />
-        </>
-      ) : (
-        <>
-          <img src="/money/currency/note-100.webp" alt="" loading="lazy" decoding="async" draggable={false} data-mk="scene-main" className="absolute rounded-md select-none" style={{ left: '10%', top: '20%', width: '58%', rotate: '-7deg', boxShadow: `0 16px 24px -10px ${m.accent}66` }} />
-          <img src="/money/currency/coin-5.webp" alt="" loading="lazy" decoding="async" draggable={false} data-mk="scene-a" className="absolute select-none" style={{ right: '10%', top: '14%', height: '42%', aspectRatio: '1', objectFit: 'contain', filter: `drop-shadow(0 8px 10px ${m.accent}40)` }} />
-          <img src="/money/currency/coin-2.webp" alt="" loading="lazy" decoding="async" draggable={false} data-mk="scene-b" className="absolute select-none" style={{ right: '26%', bottom: '8%', height: '32%', aspectRatio: '1', objectFit: 'contain', filter: `drop-shadow(0 8px 10px ${m.accent}40)` }} />
-        </>
-      )}
+      <img src={`/cards/worlds/${world}.webp`} alt="" loading="lazy" decoding="async" draggable={false} data-mk="scene-main" className="absolute inset-0 h-full w-full object-cover select-none transition duration-500 group-hover:scale-105" />
     </div>
   )
 }

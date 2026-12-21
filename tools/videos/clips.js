@@ -38,7 +38,7 @@ function pic(ctx, img, x, y, size, rot = 0, flip = false) {
   ctx.restore();
 }
 function text(ctx, s, x, y, size, color = '#1E2340', align = 'center', outline = '#fff') {
-  ctx.font = `900 ${size}px "Arial Rounded MT Bold", "Nunito", Arial, sans-serif`;
+  ctx.font = `900 ${size}px "BT Emoji", "Arial Rounded MT Bold", "Nunito", Arial, sans-serif`;
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
   if (outline) {
@@ -57,7 +57,7 @@ function caption(ctx, clip, t) {
   const fade = Math.min(ease((t - c[0]) / 0.3), ease((c[1] - t) / 0.3));
   ctx.save();
   ctx.globalAlpha = fade;
-  ctx.font = '900 26px "Arial Rounded MT Bold", Arial, sans-serif';
+  ctx.font = '900 26px "BT Emoji", "Arial Rounded MT Bold", Arial, sans-serif';
   const w = Math.min(W - 24, ctx.measureText(c[2]).width + 44);
   ctx.fillStyle = 'rgba(20,24,52,0.78)';
   roundRect(ctx, (W - w) / 2, H - 58, w, 46, 23);
@@ -214,7 +214,7 @@ const twinkle = {
     if (t < TW_START - 0.2) titleCard(ctx, 'Twinkle, Twinkle', t, 0, TW_START - 0.2, 'rgba(255,176,32,0.95)');
     if (l >= 0 && l < TW_LINES.length) {
       const parts = TW_LINES[l];
-      ctx.font = '900 30px "Arial Rounded MT Bold", Arial, sans-serif';
+      ctx.font = '900 30px "BT Emoji", "Arial Rounded MT Bold", Arial, sans-serif';
       const total = ctx.measureText(parts.join('')).width;
       let x = (W - total) / 2;
       ctx.fillStyle = 'rgba(10,14,40,0.7)';
@@ -222,7 +222,7 @@ const twinkle = {
       ctx.fill();
       parts.forEach((p, s) => {
         const on = t >= twNote(l, s);
-        ctx.font = '900 30px "Arial Rounded MT Bold", Arial, sans-serif';
+        ctx.font = '900 30px "BT Emoji", "Arial Rounded MT Bold", Arial, sans-serif';
         const w = ctx.measureText(p).width;
         text(ctx, p, x, H - 37, 30, on ? '#FFE27A' : '#fff', 'left', null);
         x += w;

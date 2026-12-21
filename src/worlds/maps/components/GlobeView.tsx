@@ -169,7 +169,7 @@ export default function GlobeView({
         if (geoDistance(c, [-rot.current[0], -rot.current[1]]) < Math.PI / 2 - 0.1) {
           const [x, y] = proj(c) ?? [0, 0];
           const name = props.current.nameFor(sel!);
-          ctx.font = `700 15px ${getComputedStyle(document.documentElement).getPropertyValue("--font-display") || "system-ui"}, system-ui`;
+          ctx.font = `700 15px "BT Emoji", ${getComputedStyle(document.documentElement).getPropertyValue("--font-display") || "system-ui"}, system-ui`;
           const w = ctx.measureText(name).width + 18;
           ctx.fillStyle = "rgba(31,42,68,0.88)";
           ctx.beginPath();

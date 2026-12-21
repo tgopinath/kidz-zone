@@ -69,7 +69,7 @@ export function Tracer({ glyph, font, colour, onDone }: { glyph: string; font: s
       gx.fillStyle = '#E4E1D8'
       gx.textAlign = 'center'
       gx.textBaseline = 'middle'
-      gx.font = `900 ${Math.round(size * 0.72)}px ${font}`
+      gx.font = `900 ${Math.round(size * 0.72)}px "BT Emoji", ${font}`
       gx.fillText(glyph, size / 2, size * 0.54)
       const img = gx.getImageData(0, 0, size * dpr, size * dpr).data
       const n = Math.floor(size / STEP)
@@ -122,7 +122,7 @@ export function Tracer({ glyph, font, colour, onDone }: { glyph: string; font: s
         x.fillStyle = colour
         x.textAlign = 'center'
         x.textBaseline = 'middle'
-        x.font = `900 ${Math.round(size * 0.72)}px ${font}`
+        x.font = `900 ${Math.round(size * 0.72)}px "BT Emoji", ${font}`
         x.fillText(glyph, size / 2, size * 0.54)
         check()
       }),
