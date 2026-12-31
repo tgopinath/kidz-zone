@@ -8,8 +8,8 @@
  *
  * - Email and password (create, sign in, reset by email) work everywhere, inside the phone apps too (Firebase's
  *   JavaScript auth over HTTPS).
- * - "Continue with Google" is web only: Google blocks sign-in inside app web views, so the phone apps hide it until
- *   they have native sign-in (Android uses @capacitor-firebase/authentication when its shell has it).
+ * - "Continue with Google" works on the web and in the Android app (its shell signs in natively, because Google blocks
+ *   sign-in inside app web views). The iPhone app hides it.
  * - An address not yet authorised in Firebase gets "Sign-in isn't set up for this address yet" instead of an error.
  * Only progress keys are synced (cloudMerge.ts SYNC_KEYS) plus the list of children. Sign-out keeps everything here.
  */
@@ -69,13 +69,16 @@ const set = (p: Partial<CloudState>) => {
 export const cloud = { get: () => state, subscribe: (f: () => void) => (subs.add(f), () => subs.delete(f)) }
 export const useCloud = () => useSyncExternalStore(cloud.subscribe, cloud.get, cloud.get)
 
+/** The Android app's own Google sign-in (android-wrappers/shared/signin); missing in older apps. */
+const GOOGLE_CLIENT_ID = '649205795156-up7svm7qan80v0ddbi079205287oj6dc.apps.googleusercontent.com'
+const shellAuth = (): Any => (nativeMode() === 'android' && (window as Any).Capacitor?.Plugins?.BaniantreeSignIn) || null
 const nativeAuth = (): Any => (window as Any).Capacitor?.isNativePlatform?.() && (window as Any).Capacitor?.Plugins?.FirebaseAuthentication
 
 /** Google sign-in works in browsers and in an Android shell with native sign-in; not inside the app web views. */
 export function googleAvailable(): boolean {
   const mode = nativeMode()
   if (mode === 'ios') return false
-  if (mode === 'android') return !!nativeAuth()
+  if (mode === 'android') return !!(shellAuth() || nativeAuth())
   return true
 }
 
@@ -209,10 +212,26 @@ export function startCloud(): Promise<void> {
   return started
 }
 
+/**
+ * After a reinstall, bring back the family account a grown-up signed into with Google on this phone. Only someone who
+ * signed in here before: a child opening the app for the first time never sees a sign-in sheet.
+ */
+async function restoreGoogle() {
+  try {
+    const token = (await shellAuth()?.signIn({ clientId: GOOGLE_CLIENT_ID, auto: true, returningOnly: true }))?.idToken
+    if (!token) return
+    await startCloud()
+    if (!auth?.currentUser) await fb!.a.signInWithCredential(auth, fb!.a.GoogleAuthProvider.credential(token))
+  } catch (err) {
+    console.warn('KidZone cloud: could not restore the account', err)
+  }
+}
+
 /** Restore a grown-up's session on app start, if they signed in on this device before. */
 export function resumeCloud() {
   try {
     if (localStorage.getItem(FLAG) === '1') void startCloud()
+    else void restoreGoogle()
   } catch {
     /* storage blocked */
   }
@@ -239,7 +258,11 @@ export function signInWithGoogle() {
   return run(
     async () => {
       const native = nativeAuth()
-      if (native) {
+      if (shellAuth()) {
+        const { idToken } = await shellAuth().signIn({ clientId: GOOGLE_CLIENT_ID })
+        if (!idToken) throw { code: 'auth/popup-closed-by-user' }
+        await fb!.a.signInWithCredential(auth, fb!.a.GoogleAuthProvider.credential(idToken))
+      } else if (native) {
         const res = await native.signInWithGoogle()
         const cred = fb!.a.GoogleAuthProvider.credential(res.credential?.idToken, res.credential?.accessToken)
         await fb!.a.signInWithCredential(auth, cred)
@@ -276,7 +299,11 @@ export async function sendReset(email: string) {
 async function reauth(currentPassword: string) {
   const u = auth.currentUser
   if (!u) throw { code: 'auth/requires-recent-login' }
-  if (state.user?.provider === 'google.com') await fb!.a.reauthenticateWithPopup(u, new fb!.a.GoogleAuthProvider())
+  if (state.user?.provider === 'google.com' && shellAuth()) {
+    const { idToken } = await shellAuth().signIn({ clientId: GOOGLE_CLIENT_ID })
+    if (!idToken) throw { code: 'auth/popup-closed-by-user' }
+    await fb!.a.reauthenticateWithCredential(u, fb!.a.GoogleAuthProvider.credential(idToken))
+  } else if (state.user?.provider === 'google.com') await fb!.a.reauthenticateWithPopup(u, new fb!.a.GoogleAuthProvider())
   else await fb!.a.reauthenticateWithCredential(u, fb!.a.EmailAuthProvider.credential(u.email, currentPassword))
 }
 
@@ -298,6 +325,7 @@ export async function deleteAccount(currentPassword: string) {
     await fb!.a.deleteUser(auth.currentUser)
   })
   if (ok) {
+    void shellAuth()?.signOut().catch(() => {})
     origRemove.call(localStorage, FLAG)
     cloudIds = new Set()
     set({ status: 'signed-out', user: null, lastSynced: null, notice: 'The account and everything saved in it were deleted. Progress on this device stays.' })
@@ -318,6 +346,7 @@ export async function syncNow() {
 export async function signOut() {
   if (!fb) return
   await pushNow().catch(() => {})
+  await shellAuth()?.signOut().catch(() => {})
   await fb.a.signOut(auth)
   origRemove.call(localStorage, FLAG)
   cloudIds = new Set()
