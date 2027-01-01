@@ -63,25 +63,25 @@ export function Onboarding() {
 
   return (
     <main id="main" className="min-h-dvh bg-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-6 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:py-14">
-        <section>
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-4 py-6 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:py-14">
+        <section className="min-w-0">
           <Logo />
           <p className="eyebrow mt-10">Twelve worlds, one place</p>
-          <h1 className="mt-2 text-4xl leading-[1.1] font-black tracking-tight sm:text-5xl">Where shall we play today?</h1>
+          <h1 className="mt-2 text-4xl leading-[1.1] font-black tracking-tight wrap-anywhere sm:text-5xl max-sm:[html[lang=ta]_&]:text-[1.45rem]">Where shall we play today?</h1>
           <p className="mt-4 max-w-xl text-lg text-ink-soft">
             Words, phonics, reading, maths, stories, puzzles, brain games, art and music, maps of India, real rupee money, festivals and feelings. One profile, one set of stars, and Kili the parrot to guide you.
           </p>
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {WORLDS.map((w) => (
-              <li key={w.id} className="flex items-center gap-2.5 rounded-xl border border-line px-3 py-2.5">
+              <li key={w.id} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-line px-3 py-2.5">
                 <WorldIcon world={w.id} size={16} tile />
-                <span className="text-sm font-bold">{w.name}</span>
+                <span className="min-w-0 text-sm font-bold wrap-anywhere">{w.name}</span>
               </li>
             ))}
           </ul>
         </section>
         {/* phones: once a grown-up starts the account steps, they come first */}
-        <div className={`self-start ${step.at !== 'start' || signedIn || waiting ? 'order-first lg:order-none' : ''}`}>{right}</div>
+        <div className={`min-w-0 self-start wrap-anywhere ${step.at !== 'start' || signedIn || waiting ? 'order-first lg:order-none' : ''}`}>{right}</div>
       </div>
     </main>
   )
