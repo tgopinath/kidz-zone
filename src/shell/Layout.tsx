@@ -50,7 +50,7 @@ export function Logo() {
         <path d="M19.5 10h4.5l-4.5 12h4.5" stroke="#F2C230" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </svg>
       {/* one shared capital Z: "Kid" in ink, "Zone" in the brand colour */}
-      <span className="text-xl leading-none font-black tracking-tight whitespace-nowrap">
+      <span translate="no" className="text-xl leading-none font-black tracking-tight whitespace-nowrap">
         Kid<span className="text-brand">Zone</span>
       </span>
     </Link>
@@ -106,7 +106,7 @@ export function Layout({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, t.lang])
   useEffect(() => {
-    document.documentElement.lang = t.lang
+    if (t.lang !== 'en') document.documentElement.lang = t.lang
   }, [t.lang])
 
   return (

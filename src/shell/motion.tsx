@@ -1,4 +1,5 @@
 import { useEffect, type ElementType, type ReactNode } from 'react'
+import { useDictionary } from '../shared/btLang'
 
 /* The motion kit (src/motion-kit, a copy of portfolio-agent/animations) in React.
    The kit sets itself up once on page load; screens rendered later call useMotionKit() so their data-mk elements
@@ -22,13 +23,14 @@ export function useMotionKit() {
  * later works normally. Screen readers get the whole text from aria-label.
  */
 export function Words({ text, as: As = 'h1', className = '', id, children }: { text: string; as?: ElementType; className?: string; id?: string; children?: ReactNode }) {
-  const words = text.trim().split(/\s+/)
+  // a shared dictionary (public/lang) needs the whole sentence, so it rises as one piece
+  const words = useDictionary() ? [text.trim()] : text.trim().split(/\s+/)
   return (
     <As id={id} className={className} data-mk="words" data-mk-split="1" aria-label={text}>
       {words.map((w, i) => (
         <span key={i} aria-hidden="true">
           {i > 0 && ' '}
-          <span className="mk-w mk-piece" style={{ ['--mk-i' as string]: i }}>{w}</span>
+          <span className={words.length > 1 ? 'mk-w mk-piece' : 'mk-piece'} style={{ ['--mk-i' as string]: i }}>{w}</span>
         </span>
       ))}
       {children}

@@ -216,14 +216,14 @@ function home(focusSel){
 // ---------- build cards ----------
 const picFront=(e,sm)=>`<div class="pic${sm?" sm":""}" role="img" aria-label="Picture clue">${art(e)}</div>`;
 function buildCards(L){
-  if(L.type==="sent")return shuffle(L.items).map(x=>({kind:"choice",prompt:`${picFront(x.e,1)}<div class="sentence">${x.s.replace("___",'<span class="blank" aria-label="blank">?</span>')}</div>`,ask:"Finish the sentence",answer:x.a,opts:shuffle([x.a,...sample(x.o,L.opts-1)]),back:x.e,backWord:x.s.replace("___",x.a)}));
-  if(L.type==="opp")return shuffle(L.items).map(x=>({kind:"choice",ask:"What is the opposite?",prompt:`${picFront(x[2],1)}<div class="word">${x[0]}</div>`,answer:x[1],opts:shuffle([x[1],...sample(OPP.filter(o=>o!==x&&!(x[4]||[]).includes(o[1])).map(o=>o[1]),L.opts-1)]),back:x[3],backWord:x[1],sayExtra:`${x[0]} and ${x[1]}`}));
-  if(L.type==="rhy")return shuffle(L.items).map(x=>({kind:"choice",ask:"Which word rhymes?",prompt:`${picFront(x[2],1)}<div class="word">${x[0]}</div>`,answer:x[1],opts:shuffle([x[1],...sample(RHY.filter(o=>o!==x).map(o=>o[1]),L.opts-1)]),back:x[3],backWord:x[1],sayExtra:`${x[0]}, ${x[1]}`}));
+  if(L.type==="sent")return shuffle(L.items).map(x=>({kind:"choice",prompt:`${picFront(x.e,1)}<div class="sentence" translate="no">${x.s.replace("___",'<span class="blank" aria-label="blank">?</span>')}</div>`,ask:"Finish the sentence",answer:x.a,opts:shuffle([x.a,...sample(x.o,L.opts-1)]),back:x.e,backWord:x.s.replace("___",x.a)}));
+  if(L.type==="opp")return shuffle(L.items).map(x=>({kind:"choice",ask:"What is the opposite?",prompt:`${picFront(x[2],1)}<div class="word" translate="no">${x[0]}</div>`,answer:x[1],opts:shuffle([x[1],...sample(OPP.filter(o=>o!==x&&!(x[4]||[]).includes(o[1])).map(o=>o[1]),L.opts-1)]),back:x[3],backWord:x[1],sayExtra:`${x[0]} and ${x[1]}`}));
+  if(L.type==="rhy")return shuffle(L.items).map(x=>({kind:"choice",ask:"Which word rhymes?",prompt:`${picFront(x[2],1)}<div class="word" translate="no">${x[0]}</div>`,answer:x[1],opts:shuffle([x[1],...sample(RHY.filter(o=>o!==x).map(o=>o[1]),L.opts-1)]),back:x[3],backWord:x[1],sayExtra:`${x[0]}, ${x[1]}`}));
   return shuffle(L.words).map(([w,e])=>{
     // Wrong picture choices come from words of the same length, which makes them harder to rule out.
     if(L.type==="pick")return{kind:"choice",ask:"Which word is this?",prompt:picFront(e),answer:w,opts:shuffle([w,...sample(BY_LEN[w.length].filter(p=>p[0]!==w).map(p=>p[0]),L.opts-1)]),back:e,backWord:w};
     if(L.type==="miss"){const i=Math.floor(Math.random()*w.length),c=w[i];
-      return{kind:"choice",letter:true,ask:"Which letter is missing?",prompt:`${picFront(e)}<div class="word" aria-label="${w.slice(0,i).split("").join(" ")} blank ${w.slice(i+1).split("").join(" ")}">${w.slice(0,i)}<span class="blank">_</span>${w.slice(i+1)}</div>`,answer:c,opts:shuffle([c,...sample([...ALPHA].filter(a=>a!==c),L.opts-1)]),back:e,backWord:w}}
+      return{kind:"choice",letter:true,ask:"Which letter is missing?",prompt:`${picFront(e)}<div class="word" translate="no" aria-label="${w.slice(0,i).split("").join(" ")} blank ${w.slice(i+1).split("").join(" ")}">${w.slice(0,i)}<span class="blank">_</span>${w.slice(i+1)}</div>`,answer:c,opts:shuffle([c,...sample([...ALPHA].filter(a=>a!==c),L.opts-1)]),back:e,backWord:w}}
     return{kind:"spell",ask:"Spell the word",prompt:picFront(e),answer:w,tiles:shuffle([...w,...sample([...ALPHA].filter(a=>!w.includes(a)),L.extra)]),back:e,backWord:w};
   });
 }
@@ -246,7 +246,7 @@ function renderCard(){
   const c=G.cards[G.i], last=G.i===G.cards.length-1;
   let body=`<h1 class="ask" id="ask" tabindex="-1">${c.ask}</h1>${c.prompt}`;
   if(c.kind==="choice"){
-    body+=`<div class="opts${c.opts.length===3?" n3":""}" role="group" aria-labelledby="ask">${c.opts.map(o=>`<button class="opt${c.letter?" letter":""}" data-o="${o}"${KZTEST&&o===c.answer?" data-kz-answer":""}>${o}</button>`).join("")}</div>`;
+    body+=`<div class="opts${c.opts.length===3?" n3":""}" role="group" aria-labelledby="ask">${c.opts.map(o=>`<button class="opt${c.letter?" letter":""}" translate="no" data-o="${o}"${KZTEST&&o===c.answer?" data-kz-answer":""}>${o}</button>`).join("")}</div>`;
   }else{
     body+=`<div class="slots" id="slots" role="status" aria-label="Your word so far">${[...c.answer].map(()=>`<div class="slot"></div>`).join("")}</div>
     <div class="tiles" id="tiles" role="group" aria-label="Letter tiles">${c.tiles.map((t,i)=>`<button class="tile" data-t="${i}">${t}</button>`).join("")}</div><button class="k-btn k-btn-ghost k-btn-sm undo" id="undo">${ic("undo","k-icon sm")}Undo</button>`;

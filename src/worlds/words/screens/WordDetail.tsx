@@ -194,7 +194,7 @@ function NavArrow({ to, dir, label }: { to?: string; dir: 'prev' | 'next'; label
 function WordLetters({ word, color, active }: { word: string; color: string; active: boolean }) {
   const reduce = useReducedMotion()
   return (
-    <h1 className="flex flex-wrap font-display text-6xl font-bold tracking-wide sm:text-7xl" style={{ color }} aria-label={word}>
+    <h1 translate="no" className="flex flex-wrap font-display text-6xl font-bold tracking-wide sm:text-7xl" style={{ color }} aria-label={word}>
       {word.toUpperCase().split('').map((ch, i) => (
         <motion.span key={i} aria-hidden className="inline-block" style={{ textShadow: '0 5px 0 rgba(0,0,0,0.08)' }}
           initial={reduce ? false : { y: 30, opacity: 0 }}
@@ -210,7 +210,7 @@ function WordLetters({ word, color, active }: { word: string; color: string; act
 function Sentence({ text, word, color, active }: { text: string; word: string; color: string; active: boolean }) {
   const key = word.toLowerCase().split(' ')[0]
   return (
-    <p className={`mt-2 text-2xl leading-relaxed transition-colors sm:text-3xl ${active ? 'text-ink' : 'text-ink-2'}`}>
+    <p translate="no" className={`mt-2 text-2xl leading-relaxed transition-colors sm:text-3xl ${active ? 'text-ink' : 'text-ink-2'}`}>
       {text.split(' ').map((t, i) => {
         const hit = t.toLowerCase().replace(/[^a-z]/g, '').startsWith(key)
         return (
@@ -277,7 +277,7 @@ function ListenRepeat({ item, color, sayWord }: { item: VocabItem; color: string
           <>
             <motion.span className="grid h-16 w-16 place-items-center rounded-full text-3xl" style={{ background: `${color}22` }}
               animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 1, repeat: Infinity }} aria-hidden>🎤</motion.span>
-            <p className="font-display text-xl font-semibold text-ink">Your turn! Say “{item.word}”</p>
+            <p className="font-display text-xl font-semibold text-ink">Your turn! Say “<span translate="no">{item.word}</span>”</p>
             <Button tone="leaf" onClick={said}>I said it! 🎉</Button>
           </>
         )}
@@ -317,7 +317,7 @@ function QuickCheck({ item, cat }: { item: VocabItem; cat: Category }) {
   return (
     <Card className="p-6">
       <p className="font-display text-sm font-semibold uppercase tracking-wide text-ink-soft">Quick check</p>
-      <p className="mt-1 font-display text-2xl font-bold text-ink">Tap the {item.word}!</p>
+      <p className="mt-1 font-display text-2xl font-bold text-ink">Tap the <span translate="no">{item.word}</span>!</p>
       <div className="mt-4 grid grid-cols-2 gap-3">
         {options.map((w) => {
           const state = picked === w.id ? (w.id === item.id ? 'right' : 'wrong') : 'none'

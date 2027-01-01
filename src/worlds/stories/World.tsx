@@ -126,7 +126,7 @@ function Shelf() {
 function Words({ text, at, lang }: { text: string; at: number; lang?: string }) {
   const words = splitWords(text)
   return (
-    <p className="text-[clamp(1.35rem,2.4vw+0.8rem,2.4rem)] leading-snug font-bold" style={{ fontFamily: lang ? undefined : 'var(--font-reader)' }} lang={lang}>
+    <p translate="no" className="text-[clamp(1.35rem,2.4vw+0.8rem,2.4rem)] leading-snug font-bold" style={{ fontFamily: lang ? undefined : 'var(--font-reader)' }} lang={lang}>
       {words.map((w, i) => (
         <span key={i}>
           <span

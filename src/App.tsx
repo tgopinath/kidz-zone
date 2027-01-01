@@ -2,7 +2,9 @@ import { MotionConfig } from 'framer-motion'
 import { lazy, Suspense, useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useFirstRunImport } from './shared/import'
-import { useShared } from './shared/store'
+import { followLang } from './shared/btLang'
+import { nativeMode } from './shared/native'
+import { shared, useShared } from './shared/store'
 import { installTapToHear } from './shared/tapToHear'
 import { installArtify } from './play/artify'
 import { Layout } from './shell/Layout'
@@ -33,6 +35,16 @@ function Screens() {
   const s = useShared()
   const loc = useLocation()
   useFirstRunImport()
+  useEffect(
+    () =>
+      followLang(shared.get().settings.lang, (lang) => {
+        if (shared.get().settings.lang === lang) return
+        shared.updateSettings({ lang })
+        // the phone apps draw their tab bars once at start: reload so they pick up the new labels
+        if (nativeMode()) setTimeout(() => location.reload(), 150)
+      }),
+    [],
+  )
   useEffect(() => installTapToHear(), []) // tap a card or a title to hear it (no speaker buttons)
   useEffect(() => installArtify(document.body), []) // every emoji becomes its 3D picture (src/play/artify.ts)
   useEffect(() => {

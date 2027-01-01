@@ -200,7 +200,7 @@ function Game({ title, pool, distractors, backTo, backLabel, color, bg, lessonKe
 
       <div className="flex flex-wrap items-center justify-center gap-3 text-center">
         <h1 className="cursor-pointer font-display text-4xl font-black text-ink sm:text-5xl" data-no-announce onClick={() => void speak(question)}>
-          Where is the <span style={{ color }}>{target.word}</span>?
+          Where is the <span translate="no" style={{ color }}>{target.word}</span>?
         </h1>
         <Waveform active={speaking === question} color={color} />
       </div>
@@ -220,7 +220,7 @@ function Game({ title, pool, distractors, backTo, backLabel, color, bg, lessonKe
               <AnimatePresence>
                 {(isWrong || isRight) && (
                   <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="pb-2 font-display text-lg font-bold" style={{ color: isRight ? '#2B8A3E' : '#9A8FB3' }}>
-                    {w.word}
+                    <span translate="no">{w.word}</span>
                   </motion.p>
                 )}
               </AnimatePresence>
@@ -236,7 +236,7 @@ function Game({ title, pool, distractors, backTo, backLabel, color, bg, lessonKe
               className="flex flex-wrap items-center gap-4 rounded-2xl bg-[#E6F8EA] p-5">
               <span className="text-5xl" aria-hidden>🎉</span>
               <div className="flex-1">
-                <p className="font-display text-2xl font-bold text-[#2B8A3E]">Excellent! You found the {target.word}!</p>
+                <p className="font-display text-2xl font-bold text-[#2B8A3E]">Excellent! You found the <span translate="no">{target.word}</span>!</p>
                 <p className="font-display font-semibold text-[#8A5A00]">+{scores[scores.length - 1]} ⭐</p>
               </div>
               <p className="font-display text-lg font-bold text-ink-soft">{i + 1 >= rounds.length ? 'Your stars are coming…' : 'Next one coming…'}</p>

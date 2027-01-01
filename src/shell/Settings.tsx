@@ -5,9 +5,8 @@ import { say } from '../shared/speech'
 import { shared, useShared, type TextSize, type VoiceSpeed } from '../shared/store'
 import { AGE_BANDS, AVATAR_COLOURS } from '../shared/worlds'
 import { Card, Eyebrow, PageTitle } from './ui'
-import { LANGS, useT, type Key } from '../shared/i18n'
-import { nativeMode } from '../shared/native'
-import type { Lang } from '../shared/store'
+import { openLanguages, useLanguageName } from '../shared/btLang'
+import { useT, type Key } from '../shared/i18n'
 
 function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
   return (
@@ -55,6 +54,7 @@ export function SettingsScreen() {
   const p = s.profile!
   const set = shared.updateSettings
   const t = useT()
+  const languageName = useLanguageName()
   const sample = t('set.sample', { name: p.name })
   // the family list (profile switcher) shows the same name, age and badge
   const setProfile = (np: typeof p) => {
@@ -68,16 +68,9 @@ export function SettingsScreen() {
       <Eyebrow className="mb-2">{t('set.lang')}</Eyebrow>
       <Card className="mb-8 divide-y divide-line">
         <Row title={t('set.lang')} hint={t('set.langHint')}>
-          <Segmented<Lang>
-            label={t('set.lang')}
-            value={s.settings.lang ?? 'en'}
-            options={LANGS.map((l) => ({ id: l.id, label: l.native }))}
-            onChange={(lang) => {
-              set({ lang })
-              // the phone apps draw their tab bars once at start: reload so they pick up the new labels
-              if (nativeMode()) setTimeout(() => location.reload(), 150)
-            }}
-          />
+          <button type="button" onClick={openLanguages} translate="no" className="min-h-12 rounded-2xl bg-brand-soft px-5 text-lg font-bold text-brand">
+            🌐 {languageName}
+          </button>
         </Row>
       </Card>
 

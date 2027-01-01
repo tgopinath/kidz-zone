@@ -63,7 +63,7 @@ export function Explore() {
           </Card>
         ) : (
           <>
-            <p className="font-display font-semibold text-ink-soft">{results.length} word{results.length === 1 ? '' : 's'}</p>
+            <p className="font-display font-semibold text-ink-soft">{`${results.length} ${results.length === 1 ? 'word' : 'words'}`}</p>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
               {results.map((w) => <WordThumb key={w.id} item={w} color={categoryById(w.categoryId)?.color ?? '#5B3CC4'} />)}
             </div>
